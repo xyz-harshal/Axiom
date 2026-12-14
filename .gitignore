@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Chroma & Knowledge base
+linux_cmd_db/
+command_knowledge_base/
+linux_cmd_kg.json
+chroma_db/
+.env*
+.DS_Store
+venv/

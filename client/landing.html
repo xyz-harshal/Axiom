@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom — The Personalised Learning OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #FAF7F2;
+            --ink: #1A1A1A;
+            --rule: #D4C9B8;
+            --vermillion: #C0392B;
+            --mono: 'IBM Plex Mono', monospace;
+            --serif: 'Playfair Display', serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-rule {
+            border-bottom: 0.5px solid var(--rule);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--serif);
+            font-weight: 700;
+        }
+
+        .meta-text {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #5A5A5A;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg);
+            border-bottom: 0.5px solid var(--ink);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav-cta {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            border-bottom: 0.5px solid var(--ink);
+            padding-bottom: 2px;
+            color: var(--ink);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 64px;
+            line-height: 1.05;
+            margin-bottom: 32px;
+        }
+
+        .hero-text h1 em {
+            font-style: italic;
+            font-weight: 400;
+            color: #5A5A5A;
+        }
+
+        .hero-visual {
+            padding: 40px;
+            border: 0.5px solid var(--ink);
+            background: #FDFCFA;
+            position: relative;
+        }
+
+        .hero-visual::before {
+            content: "COGNITIVE STATE: MEASURED";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--bg);
+            padding: 0 10px;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- THE CRISIS --- */
+        .crisis {
+            padding: 80px 0;
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        .crisis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .crisis-item h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--rule);
+        }
+
+        .crisis-item p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* --- ENERGY CHART --- */
+        .chart-wrapper {
+            width: 100%;
+            height: 160px;
+            position: relative;
+            border-bottom: 0.5px solid var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .energy-chart {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .chart-grid {
+            stroke: var(--rule);
+            stroke-width: 0.5;
+        }
+
+        .chart-baseline {
+            stroke: var(--ink);
+            stroke-width: 0.5;
+        }
+
+        .chart-label {
+            font-family: var(--mono);
+            font-size: 9px;
+            fill: #5A5A5A;
+        }
+
+        .chart-label-danger {
+            font-family: var(--mono);
+            font-size: 9px;
+            fill: var(--vermillion);
+            font-weight: 700;
+        }
+
+        /* Unsmoothed, raw data aesthetic */
+        .chart-line {
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 2;
+            stroke-linejoin: miter;
+        }
+
+        .chart-fill {
+            fill: #E8E0D4;
+        }
+
+        .chart-fill-danger {
+            fill: var(--vermillion);
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #5A5A5A;
+            padding-top: 8px;
+        }
+
+        /* --- PILLARS --- */
+        .pillars {
+            padding-top: 100px;
+            padding-bottom: 100px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .pillar-item {
+            padding: 0 40px;
+            border-right: 0.5px solid var(--rule);
+        }
+
+        .pillar-item:last-child {
+            border-right: none;
+        }
+
+        .pillar-meta {
+            font-size: 9px;
+            color: var(--vermillion);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .pillar-title {
+            font-size: 28px;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .pillar-desc {
+            font-size: 13px;
+            color: #5A5A5A;
+        }
+
+        /* --- TRANSFORMATION --- */
+        .transform-section {
+            padding: 100px 0;
+            background: #FDFCFA;
+            border-top: 0.5px solid var(--rule);
+            border-bottom: 0.5px solid var(--rule);
+        }
+
+        .transform-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .format-card {
+            padding: 32px;
+            border: 0.5px solid var(--ink);
+            margin-bottom: 20px;
+            background: var(--bg);
+        }
+
+        .format-tag {
+            font-size: 9px;
+            background: var(--ink);
+            color: var(--bg);
+            padding: 4px 8px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        /* --- CTA --- */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: var(--bg);
+            background: var(--ink);
+            padding: 24px 48px;
+            margin-top: 40px;
+            transition: all 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 100px;
+            }
+
+            .hero-text h1 {
+                font-size: 48px;
+            }
+
+            .crisis-grid, .pillars, .transform-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar-item {
+                border-right: none;
+                border-bottom: 0.5px solid var(--rule);
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-inner">
+            <a href="#" class="logo">Axiom</a>
+            <a href="#initialize" class="nav-cta">Initialize OS</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="container hero">
+            <div class="hero-text">
+                <div class="meta-text" style="margin-bottom: 24px; color: var(--vermillion);">Version 1.0 — Cognitive Learning OS</div>
+                <h1>The first system that knows <em>how you learn.</em></h1>
+                <p style="max-width: 480px; color: #5A5A5A; margin-bottom: 40px; font-size: 16px;">
+                    Most platforms tell you what to study. Most calendars tell you when you're free. Axiom is the first system that models your brain to know what to teach, how to format it, and exactly when you're ready to absorb it.
+                </p>
+                <div style="display: flex; gap: 24px;">
+                    <a href="#initialize" class="nav-cta" style="font-size: 13px; border-width: 1.5px;">Start Learning</a>
+                    <a href="#pillars" class="nav-cta" style="font-size: 13px; border: none; color: #5A5A5A;">See Methodology</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="chart-wrapper">
+                    <div class="chart-label-danger" style="position: absolute; top: -15px; left: 40%;">[!] COGNITIVE PEAK</div>
+                    <div class="chart-label" style="position: absolute; top: 60px; left: 33.5%;">DEEP WORK</div>
+                    
+                    <svg class="energy-chart" viewBox="0 0 1000 140" preserveAspectRatio="none">
+                        <line x1="333" y1="0" x2="333" y2="120" class="chart-grid" />
+                        <line x1="666" y1="0" x2="666" y2="120" class="chart-grid" />
+                        <line x1="0" y1="15" x2="1000" y2="15" stroke="#C0392B" stroke-width="1" stroke-dasharray="6 4" />
+                        <path d="M0,120 L166,120 L250,100 L333,80 L375,50 L416,25 L437,15 L458,25 L500,60 L541,70 L583,40 L604,15 L625,50 L666,80 L708,100 L750,110 L1000,120 Z" class="chart-fill" />
+                        <path d="M424.4,15 L437,0 L449.6,15 Z" class="chart-fill-danger" />
+                        <path d="M0,120 L166,120 L250,100 L333,80 L375,50 L416,25 L437,0 L458,25 L500,60 L541,70 L583,40 L604,0 L625,50 L666,80 L708,100 L750,110 L1000,120" class="chart-line" />
+                    </svg>
+                </div>
+                <div class="chart-legend">
+                    <span>08:00</span>
+                    <span style="color: var(--vermillion);">IDEAL WINDOW: HARD CONCEPTS</span>
+                    <span>20:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE CRISIS -->
+        <section class="crisis">
+            <div class="container">
+                <div class="meta-text" style="color: var(--rule); margin-bottom: 24px;">The Structural Failure</div>
+                <h2 style="font-size: 42px; max-width: 800px; line-height: 1.1;">The problem isn't access to content. It's the mismatch between <em>demand and availability.</em></h2>
+                
+                <div class="crisis-grid">
+                    <div class="crisis-item">
+                        <h3>01. Fixed Formats</h3>
+                        <p>Textbooks and videos treat every learner identically. If the format doesn't match your brain's absorption pattern, you don't fail—the system does.</p>
+                    </div>
+                    <div class="crisis-item">
+                        <h3>02. Blind Scheduling</h3>
+                        <p>Calendars ask when you are free, not when you are ready. Learning Dynamic Programming at 11PM after a full day isn't a discipline problem—it's a system design error.</p>
+                    </div>
+                    <div class="crisis-item">
+                        <h3>03. The Disconnect</h3>
+                        <p>Your learning roadmap and your daily schedule don't talk. Your scheduler doesn't know the cognitive cost of a new concept, and your course doesn't know you just hit a 4PM trough.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRACE EVIDENCE -->
+        <section class="container trace-section">
+            <div class="trace-context">
+                <div class="meta-text" style="margin-bottom: 16px;">Complete Transparency</div>
+                <h2>No hidden algorithms.<br>No black boxes.</h2>
+                <p style="color: #5A5A5A; max-width: 400px;">
+                    Axiom doesn't "suggest" or "optimize" behind the scenes. When two things need to happen at once, it
+                    uses strict rules to figure out what goes where, and shows you exactly how it made that choice.
+                </p>
+            </div>
+
+            <div class="trace-log">
+                <div class="meta-text" style="margin-bottom: 16px; display: block;">How Axiom handled a conflict at 2:00
+                    PM</div>
+
+                <div class="log-line">1. Energy cost of "Write Report": Very High (9/10)</div>
+                <div class="log-line">2. Available energy at 1:00 PM: Low</div>
+                <div class="log-line rule">3. RULE: Do not place high-focus tasks in low-energy slots.</div>
+                <div class="log-line">4. Next available high-energy slot: 2:00 PM</div>
+                <div class="log-line conflict">5. CONFLICT: "Team Sync" is already at 2:00 PM</div>
+                <div class="log-line rule">6. RULE: If two tasks clash, the one requiring more focus gets the slot.
+                </div>
+                <div class="log-line action">7. → ACTION: Place "Write Report" at 2:00 PM.</div>
+                <div class="log-line action">8. → ACTION: Move "Team Sync" to 3:30 PM.</div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="container cta-section" id="initialize">
+            <div class="meta-text">Ready to begin</div>
+            <h1 style="font-size: 32px; margin-top: 16px;">Set Up Your Schedule</h1>
+            <p style="color: #5A5A5A; max-width: 500px; margin: 16px auto 0;">
+                We'll ask a few quick questions about when you focus best and how long you can work without burning out.
+                Takes about 60 seconds.
+            </p>
+            <a href="#" class="cta-btn">Start Setup ></a>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

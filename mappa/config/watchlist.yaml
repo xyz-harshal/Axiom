@@ -1,0 +1,11 @@
+# Paths monitored by the filewatcher agent
+paths:
+  - /etc/passwd
+  - /etc/shadow
+  - /etc/sudoers
+  - /etc/sudoers.d
+  - ~/.ssh/authorized_keys
+  - ~/.ssh/config
+  - /etc/ssh/sshd_config
+  - /etc/crontab
+  - /etc/cron.d

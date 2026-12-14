@@ -1,0 +1,3257 @@
+% Axiom / Axiom -- self-contained 90-page project report.
+% Overleaf: create a blank project, paste this file into main.tex,
+% select pdfLaTeX, and compile twice. No external assets or .bib file needed.
+% The explicit page breaks maintain the 90-page submitted layout.
+% Sources inspected: local repository and primary product documentation.
+% Financial figures, pilot targets, and worked examples are assumptions.
+% Institution, department, and supervisor were not supplied; no affiliation is asserted.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=27mm,right=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Axiom: A Cognitively-Aware Personalized Learning OS},
+ pdfauthor={Harshal Kamble (231080035) and Darsh Shah (231080062)},
+ pdfsubject={Project Report: Axiom Learning and Cognitive Scheduling}}
+\newcommand{\ProjectName}{Axiom}
+\newcommand{\ProductName}{Axiom}
+\newcommand{\ReportDate}{26 October 2026}
+% Optional institution details can be added here without changing the body.
+\newcommand{\InstitutionName}{}
+\newcommand{\DepartmentName}{}
+\setstretch{1.17}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\titleformat{\section}{\Large\bfseries}{Chapter \thesection.}{.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{3pt}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Axiom / Axiom}
+\fancyhead[R]{\small Project Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Source:} #1\par}}
+\newcommand{\note}[1]{\par\smallskip\textbf{Report note.} #1\par}
+\newcommand{\topic}[1]{\par\textbf{#1}\par}
+\newcommand{\entry}[3]{\par\textbf{Chapter #1. #2}\hfill\pageref{ch:#1}\par{\small #3\par}\medskip}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,frame=single,aboveskip=9pt,belowskip=9pt}
+\tikzset{block/.style={draw,rounded corners=2pt,align=center,font=\small,
+ text width=9.2cm,minimum height=11mm,inner sep=5pt},
+ arrow/.style={-{Latex[length=2mm]},thick}}
+\begin{document}
+% PAGE 1: Title
+\thispagestyle{empty}
+\begin{center}
+\vspace*{14mm}
+{\Large\bfseries PROJECT REPORT\par}
+\vspace{18mm}
+{\Huge\bfseries Axiom\par}
+\vspace{7mm}
+{\LARGE Axiom: A Cognitively-Aware\par Personalized Learning App\par}
+\vspace{12mm}
+{\large Cognitive scheduling, adaptive learning content,\par roadmaps, and trend intelligence\par}
+\vspace{20mm}
+{\large\bfseries Submitted by\par}
+\vspace{7mm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{Registration number}\\
+\midrule
+Harshal Kamble & 231080035\\
+Darsh Shah & 231080062\\
+\bottomrule
+\end{tabular}
+\vspace{18mm}
+\InstitutionName\par
+\DepartmentName\par
+\vfill
+{\large\ReportDate\par}
+\vspace{8mm}
+{\small Repository: Axiom\quad Active application: \texttt{client/}\par}
+\end{center}
+\clearpage
+% PAGE 2: Declaration / certificate form
+\section*{Declaration and Certification Record}
+We, \textbf{Harshal Kamble (231080035)} and \textbf{Darsh Shah (231080062)},
+submit this project report on \textbf{Axiom}, developed under the product
+name \textbf{Axiom}. The report describes a personalized learning system that
+combines deterministic scheduling, learning content generation, roadmap
+management, and technology trend discovery.
+
+The technical account is based on the active application in the repository's
+\texttt{client/} directory. Existing implementation, proposed architecture,
+illustrative calculations, and evaluation plans are identified separately.
+Financial projections are planning scenarios; they are not audited results.
+No survey responses, production deployment results, or learning gains are
+claimed without supporting evidence.
+
+External concepts and product information are acknowledged in the references.
+The Khushbu project report supplied with the repository was used as a guide
+to report organization, not as evidence about Axiom.
+
+\topic{Student signatures}
+\vspace{10mm}
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\rule{6cm}{0.4pt} & \rule{6cm}{0.4pt}\\
+Harshal Kamble & Darsh Shah\\
+231080035 & 231080062\\
+\end{tabularx}
+\vspace{15mm}
+\topic{Institutional certification}
+This space is reserved for review and certification by the authorized project
+supervisor or institution. This report does not assert that approval or
+certification has already been granted.
+\vspace{12mm}
+Supervisor signature: \rule{6cm}{0.4pt}\par
+Date: \rule{4cm}{0.4pt}
+\clearpage
+% PAGE 3: Abstract
+\section*{Abstract}
+Axiom, presented as Axiom, is a web-based personalized learning system
+that links task selection, study scheduling, and learning material. Its central
+idea is that available time alone does not explain whether a learner can
+complete a demanding activity. The application therefore uses an explicit
+planning quantity called an \emph{axiom} to represent estimated task cost
+and divide a default daily budget across morning, afternoon, and evening.
+These units are engineering heuristics, not clinical measurements.
+
+The active implementation uses Next.js, React, TypeScript, PostgreSQL, and
+a Google Gen AI integration. The repository contains task management,
+profile constraints, a deterministic scheduling engine, roadmap workflows,
+reports, trend intelligence, and generators for courses, stories, cheat
+sheets, short learning units, and flashcards. Document extraction supports
+turning syllabus material into candidate topics and tasks.
+
+This report follows the business-and-system organization of the supplied
+reference. It explains the problem, target customers, competitor categories,
+business model, illustrative unit economics, go-to-market approach, risks,
+architecture, implementation, and evaluation design. It also develops the
+mathematical scheduling rules through reproducible worked examples.
+
+Repository inspection identifies important gaps between the intended design
+and current behavior. The scheduler can force placement after ordinary budget
+checks fail; current roadmap completion can assign mastery directly; and
+LLM calls do not yet follow the proposed API-only boundary consistently.
+Consequently, strict budget enforcement, evidence-based mastery progression,
+and learning-ROI scheduling are treated as integration work rather than
+validated capabilities.
+
+The report's contribution is a traceable description of a functioning
+application foundation and a practical plan for testing and improving it.
+It does not claim measured academic improvement, verified market traction,
+or production readiness. All commercial scenarios and pilot thresholds are
+explicit assumptions that future evidence must replace.
+
+\textbf{Keywords:} personalized learning, cognitive scheduling, axiom budget,
+retrieval-augmented generation, learning roadmap, mastery, trend intelligence.
+\clearpage
+% PAGE 4: Contents I
+\section*{Contents: Business and Product}
+\entry{1}{Introduction and Problem Statement}{Background; learner problems; project objectives; scope; user journey; contribution.}
+\entry{2}{Market Analysis}{Market definition; customer segments; bottom-up opportunity; adoption; feasibility; evidence gaps.}
+\entry{3}{Customer Research}{Research questions; personas; interviews; questionnaire; pilot design; interpretation.}
+\entry{4}{Competitor Analysis}{Alternative categories; course platforms; flashcards; workspaces; comparison; positioning.}
+\entry{5}{Business Model}{Value proposition; customer model; delivery; partnerships; operations; business-model canvas.}
+\entry{6}{Unit Economics and Financial Projections}{Assumptions; variable cost; break-even; scenarios; sensitivity; controls.}
+\entry{7}{Marketing and Go-to-Market Strategy}{Positioning; campus pilot; acquisition; activation; retention; rollout gates.}
+\vfill
+\textit{Reading guide.} Chapters 1--8 develop the venture and its boundaries.
+Chapters 9--12 explain system design, implementation, integration, and
+validation. Chapters 13--14 discuss limitations, conclusions, references,
+and supporting material. Page references are generated by LaTeX.
+\clearpage
+% PAGE 5: Contents II
+\section*{Contents: Architecture and Evaluation}
+\entry{8}{SWOT, Risk, Privacy, and Ethics}{SWOT; technical risks; data governance; content ethics; accessibility; risk register.}
+\entry{9}{System Design}{Runtime boundary; data flow; contracts; persistence; authentication; deployment design.}
+\entry{10}{Implementation of the Current Platform}{Profile and dashboard; scheduler; scoring; constraints; content; roadmaps and reports.}
+\entry{11}{Content, Mastery, and Trend Integration}{Content contract; budget validation; streaming; assessment; roadmap gates; learning ROI.}
+\entry{12}{Testing and Evaluation}{Evidence classification; deterministic tests; scheduling cases; integration cases; pilot metrics; release criteria.}
+\entry{13}{Challenges, Innovation, and Future Work}{Design tradeoffs; mathematical limits; integration debt; phased roadmap; adaptive optimization; sustainability.}
+\entry{14}{Conclusion, References, and Appendices}{Conclusion; implementation register; repository references; external references; reproducibility; viva guide.}
+\vfill
+\textit{Document layout.} This source contains six preliminary pages and
+fourteen chapters of six pages each. Page breaks are explicit to preserve
+the 90-page review layout without external images, bibliography files,
+or shell-escape commands.
+\clearpage
+% PAGE 6: Abbreviations
+\section*{Abbreviations and Reading Conventions}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning in this report}\\
+\midrule
+AI & Artificial intelligence.\\
+API & Application programming interface.\\
+Axiom & Abstract planning unit estimated from task attributes.\\
+CL & Cognitive-load proxy; not a clinical measure.\\
+DAG & Directed acyclic graph representing prerequisites.\\
+DB & Database.\\
+JWT & JSON Web Token used for signed session identity.\\
+LLM & Large language model.\\
+OCR & Optical character recognition for image text.\\
+RAG & Retrieval-augmented generation using selected context.\\
+ROI & Return on investment; proposed learning-value signal.\\
+RSC & React Server Component.\\
+SSE & Server-sent events for streaming responses.\\
+TAM / SAM / SOM & Total, serviceable, and obtainable opportunity.\\
+\bottomrule
+\end{tabularx}
+\topic{Evidence labels}
+\textbf{Implemented} means relevant code exists in the inspected repository;
+it does not imply production deployment or a passing end-to-end test.
+\textbf{Proposed} means a future contract or integration. \textbf{Illustrative}
+means an example or planning assumption. \textbf{Unverified} means evidence
+was not supplied or generated for the claim.
+
+\topic{Project naming and scope}
+\ProjectName{} is the report title and project identity requested for this
+submission. \ProductName{} is the product name used in the source and
+architecture notes. The repository is named \texttt{Axiom}. The
+legacy \texttt{mappa/} Python application is scrapped and outside the active
+system. It is retained as historical material and is not a required service.
+
+\clearpage
+% PAGE 7
+\section{Introduction and Problem Statement}\label{ch:1}
+\subsection{Background and motivation}
+Students often divide learning across several disconnected tools. A calendar
+shows available hours, a course platform stores lessons, a document contains
+the syllabus, and a notes application records progress. Each tool solves a
+part of the workflow, but the learner must still decide what to study next,
+how much work fits today, and whether a topic has been understood.
+
+Axiom investigates a single environment for these decisions. Its
+product identity, Axiom, expresses the idea of an explicit learning budget.
+A task is described by difficulty, priority, duration, subject, and deadline.
+The scheduling engine applies mathematical rules to these attributes instead
+of asking a language model to improvise a timetable.
+
+\topic{Three connected decisions}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Decision} & \textbf{System response}\\
+\midrule
+What to learn & Goals, roadmap topics, uploaded material, and trend discovery.\\
+When to learn & Task scoring, section budgets, and profile constraints.\\
+How to learn & Courses, stories, concise explanations, and revision formats.\\
+\bottomrule
+\end{tabularx}
+These decisions are related. A useful topic is not immediately actionable if
+its prerequisites are missing. A good explanation may arrive at a poor time.
+An attractive timetable may contain tasks too demanding for the selected
+section. The project therefore treats the handoff between decisions as a
+first-class design problem.
+
+The system's cognitive terminology describes a scheduling hypothesis. The
+repository does not provide a physiological calibration study. Axiom values
+should be interpreted as transparent, adjustable planning estimates. This
+qualification is necessary for both scientific accuracy and responsible
+product communication.
+\source{Repository architecture instructions; \texttt{src/lib/types.ts}; \texttt{energyModel.ts}.}
+
+\clearpage
+% PAGE 8
+\subsection{Problem statement and existing workflow}
+The core problem is fragmentation between a learner's goals, actual daily
+constraints, and the material available for study. A list of tasks does not
+by itself identify a feasible next activity. A long course does not explain
+which part should be attempted during a short, low-energy window.
+
+The problem can be stated as follows: given a collection of learning tasks,
+a learner profile, available study windows, and deadlines, produce a
+traceable study plan and suitable material while keeping the learner in
+control of commitments and progress.
+
+\topic{Observed design problems, not survey findings}
+\begin{enumerate}
+\item Time estimates and cognitive difficulty are often treated as the same
+quantity even though they serve different planning purposes.
+\item Learning resources and task status are maintained separately, which
+creates repeated navigation and manual coordination.
+\item Topic popularity can distract from prerequisites and assessment needs.
+\item A completion click can be mistaken for evidence of understanding.
+\end{enumerate}
+These are product hypotheses derived from the intended workflow. The report
+does not present them as statistically established customer findings.
+Chapter 3 defines research that could confirm or reject them.
+
+The current application addresses coordination through a dashboard,
+task-specific content routes, roadmap records, and a persistent schedule.
+However, the strongest desired guarantees are not yet universal: forced
+budget placement and manual mastery assignment remain visible in the code.
+The research problem therefore includes making constraints reliable, rather
+than assuming a unified interface has already solved learning effectiveness.
+
+Success means a learner can understand why a task was selected, recognize
+when the plan is infeasible, and resume an appropriate learning activity.
+It does not mean maximizing screen time or displaying an uninterrupted
+sequence of completed tasks.
+
+\clearpage
+% PAGE 9
+\subsection{Objectives and success criteria}
+The project has a technical objective and a learning-workflow objective.
+The technical objective is a maintainable application in which scheduling
+calculations are deterministic and persistence has clear ownership. The
+workflow objective is to reduce the effort needed to move from a learning
+goal to a feasible, understandable study activity.
+
+\topic{Primary objectives}
+\begin{enumerate}
+\item Represent tasks with explicit difficulty, duration, priority, subject,
+sequence, and state.
+\item Allocate study work using a default 50-axiom daily model and adjustable
+morning, afternoon, and evening weights.
+\item Provide multiple content formats linked to a task rather than detached
+from the learner's plan.
+\item Make prerequisites, progress, and schedule reasoning visible.
+\item Preserve a clear distinction between content consumption and assessed
+mastery.
+\item Evaluate usefulness with reproducible technical tests and a consented
+learner pilot.
+\end{enumerate}
+\topic{Acceptance is feature-specific}
+A schedule can pass a determinism test without proving educational benefit.
+A content generator can return valid JSON while explaining a concept
+incorrectly. A student can prefer a format without retaining the material.
+Each objective therefore needs an appropriate measurement.
+
+For engineering, relevant measurements include invalid transitions,
+budget violations, conflicting time placements, parsing failures, and
+repeated generation. For learning, relevant measurements include task
+adherence, correction burden, delayed recall, and learner-reported control.
+None of these outcome values is invented in this report.
+
+The proposed mastery threshold is 0.70. It is a product progression rule,
+not a validated universal boundary between knowing and not knowing. Its
+usefulness must be tested against assessment quality and observed errors.
+
+\clearpage
+% PAGE 10
+\subsection{Scope and implementation boundaries}
+The active scope is the Next.js application in \texttt{client/}. The
+repository also contains a legacy Python application under \texttt{mappa/};
+project instructions mark it as scrapped. Building a report around that
+runtime would misrepresent the current system.
+
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\textbf{Present in the codebase} & \textbf{Requires further integration or evidence}\\
+\midrule
+Authentication, onboarding, and profile data & Production security assessment and deployment verification.\\
+Task CRUD, scoring, scheduling, and reports & Strict enforcement of every stated scheduling contract.\\
+Roadmap generation and task linkage & Independent assessment as the only mastery source.\\
+Several task-specific learning formats & A unified streamed session and persistence contract.\\
+Trend collection and topic exploration & Learning-ROI effects on scheduler priority.\\
+Document extraction and context utilities & Fully validated source-grounded generation quality.\\
+\bottomrule
+\end{tabularx}
+\topic{Excluded claims}
+This submission does not claim clinical fatigue detection, guaranteed
+learning improvement, autonomous curriculum accreditation, audited revenue,
+or a completed campus deployment. It also does not assume that the optional
+RAG backend and historical trend services are running in the review
+environment.
+
+Scope discipline supports a stronger report. Existing modules can be
+explained precisely, incomplete integrations can receive explicit acceptance
+criteria, and evaluators can distinguish a working foundation from the
+longer-term vision. New features should extend the active application
+without reviving the scrapped runtime or introducing another mandatory
+orchestration layer.
+
+\clearpage
+% PAGE 11
+\subsection{Representative learner journey}
+Consider a student preparing for a data-structures assessment while also
+learning a framework for a project. The student has classes during the day,
+a short evening window, and an examination deadline. This is an illustrative
+scenario, not a record of an actual participant.
+
+\begin{enumerate}
+\item The student creates an account and enters wake time, sleep time,
+commitments, preferred focus windows, and recovery activities.
+\item A goal or uploaded syllabus supplies candidate topics. The student
+reviews task names, difficulty estimates, durations, and priorities.
+\item The application scores tasks and generates a schedule. The dashboard
+shows the allocation and any reasoning or conflicts available to the UI.
+\item The student opens a task-specific course, story, short-bit view,
+flashcard set, or cheat sheet.
+\item Progress and daily observations are recorded. A later schedule can
+use updated state and section weights.
+\end{enumerate}
+The important product transition is step three to step four: a selected task
+should open relevant material without requiring another planning exercise.
+The important research transition is step four to step five: viewing material
+should not automatically prove that a prerequisite has been mastered.
+
+A robust future version would refuse a session that exceeds the available
+section budget, preserve generated content with a stable session identifier,
+and assess learner responses before unlocking a dependent topic. These are
+specified integration goals. The existing completion flow must be described
+separately because it can assign a mastery value of one after a completion
+action.
+
+The learner should always be able to inspect, correct, or reject unsuitable
+estimates. Personalization is useful only when it preserves understandable
+control over the study plan.
+
+\clearpage
+% PAGE 12
+\subsection{Contribution and report organization}
+Axiom's main engineering contribution is the combination of a transparent
+allocation model with several learning workflows in one application.
+Difficulty and urgency influence ranking, section weights express planning
+preferences, and generated content provides different ways to study a
+selected topic. The design gives a concrete basis for examining the link
+between planning and delivery.
+
+\topic{What is distinctive about the approach}
+The scheduler is ordinary TypeScript logic rather than an LLM prompt. This
+makes formula behavior inspectable and enables exact examples. LLMs support
+content and roadmap generation, where flexible explanation is valuable.
+Persistence connects tasks, schedules, roadmaps, and reports instead of
+leaving each feature as a disconnected demonstration.
+
+The system also exposes a useful research tension. A mathematical budget is
+only meaningful if allocation and delivery enforce it. A prerequisite graph
+is only meaningful if its unlock evidence is trustworthy. The report uses
+these tensions to define concrete improvement work rather than treating the
+presence of AI features as proof of personalization.
+
+\topic{How the remainder should be read}
+The business chapters present hypotheses, proposed pricing, and pilot design.
+They do not assert that a company has already acquired paying customers.
+The technical chapters identify the inspected source modules and show
+worked calculations. The evaluation chapter specifies expected behavior;
+it does not replace execution logs with invented pass rates.
+
+The final chapter includes an implementation register, source index,
+references, and reproducibility notes. Together these sections make the
+report useful for academic review, an implementation handoff, and a future
+pilot decision. The goal is an accurate account of the project and a
+credible path to stronger guarantees.
+
+\clearpage
+% PAGE 13
+\section{Market Analysis}\label{ch:2}
+\subsection{Market definition and the problem category}
+Axiom sits at the intersection of study planning, digital learning,
+and personalized content assistance. It is best understood as a workflow
+product: it helps a learner turn available material and goals into a daily
+study process. This definition is narrower than claiming the entire education
+market as a realistic sales opportunity.
+
+\topic{Three relevant markets}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Category} & \textbf{Relationship to Axiom}\\
+\midrule
+Learning resources & Supplies explanations, courses, practice material, and reference content.\\
+Productivity software & Supplies task tracking, calendars, notes, and planning.\\
+Learning assistance & Helps select, summarize, explain, and revise topics.\\
+\bottomrule
+\end{tabularx}
+A student may already use tools from all three categories. The proposed
+opportunity is to reduce coordination cost and improve plan feasibility.
+This should be tested against the learner's existing combination of tools,
+not only against a single competing website.
+
+The report deliberately avoids a headline market-value estimate. No verified
+market dataset was supplied, and broad commercial reports often define
+online education differently. A precise-looking national total would add
+little to an early campus pilot.
+
+Instead, the opportunity is modeled from reachable learners, activation,
+retention, and payment conversion. This bottom-up approach exposes the
+assumptions that can be tested locally. It also prevents a large theoretical
+market from obscuring the immediate product challenge: whether learners
+return to an actionable study plan after the first demonstration.
+
+\clearpage
+% PAGE 14
+\subsection{Customer segmentation and initial focus}
+The intended users differ in goals, schedule flexibility, and willingness to
+pay. A useful initial segment should have a repeated planning problem,
+accessible feedback channels, and sufficiently similar tasks for a fair
+pilot. University students studying technical subjects provide one possible
+starting point, but this is a positioning choice rather than a verified
+market conclusion.
+
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Segment} & \textbf{Typical need} & \textbf{Main adoption concern}\\
+\midrule
+Exam-focused students & Organize syllabus coverage and revision before deadlines. & Trust in topic completeness and answer quality.\\
+Project learners & Learn prerequisites while building a practical project. & Frequent changes in task scope.\\
+Early-career learners & Fit technical upskilling around work. & Setup effort and limited study time.\\
+Educators or mentors & Understand learner progress and plan support. & Evidence quality and administrative burden.\\
+\bottomrule
+\end{tabularx}
+The proposed first release should focus on individual adult learners. An
+institutional offering introduces additional procurement, reporting,
+privacy, and support responsibilities. Serving both immediately would make
+it difficult to learn which part of the product creates value.
+
+Within the initial segment, a narrow subject pilot is preferable to an
+unrestricted promise to teach everything. A shared syllabus supports content
+review, comparable task estimates, and meaningful assessment design. It also
+makes omissions visible: a plan can be checked against an actual topic list.
+
+Segmentation must remain revisable. If interviews show that learners care
+mainly about revision material and rarely use scheduling, the product should
+respond to that evidence rather than force the original positioning.
+
+\clearpage
+% PAGE 15
+\subsection{Bottom-up opportunity model}
+A bottom-up model begins with an identifiable reachable group. The following
+numbers are hypothetical and demonstrate the calculation; they are not
+counts from an institution, a survey, or a deployed product.
+
+\begin{align*}
+\text{Reachable learners} &= 2{,}000,\\
+\text{Activated share} &= 0.30,\\
+\text{Retained share of activated} &= 0.50,\\
+\text{Paid share of retained} &= 0.10.
+\end{align*}
+The resulting planning funnel is:
+\[
+2{,}000 \times 0.30=600\text{ activated},\qquad
+600\times0.50=300\text{ retained},\qquad
+300\times0.10=30\text{ paying}.
+\]
+At an assumed monthly price of INR~149, monthly revenue would be
+\(30\times149=\text{INR }4{,}470\). This is a planning result under stated
+assumptions, not a revenue forecast supported by demand evidence.
+
+\topic{Interpreting TAM, SAM, and SOM}
+TAM describes everyone who could plausibly need the category. SAM narrows
+that group to languages, subjects, devices, and delivery models the team can
+serve. SOM narrows it further to learners that the team can reach, activate,
+and support with current resources.
+
+For this project, SOM is the decision-relevant concept. Even 30 paying users
+could provide useful evidence about variable costs and retention, while
+remaining far below the break-even scenario in Chapter 6. A pilot can be
+valuable without supporting a large-scale venture claim.
+
+The next step is to replace every assumed funnel rate with observed,
+consented cohort data. Counts should report their denominators and time
+windows so that one successful demonstration is not confused with recurring
+usage.
+
+\clearpage
+% PAGE 16
+\subsection{Adoption drivers and switching barriers}
+The product hypothesis is that learners will adopt Axiom when it makes
+the next study action easier to identify and complete. The strongest driver
+may be a short path from a real syllabus to a feasible plan, rather than the
+number of AI features visible on the landing page.
+
+\topic{Potential adoption drivers}
+\begin{itemize}
+\item A clear daily plan that incorporates actual commitments.
+\item A visible explanation of task selection and cost estimates.
+\item Learning formats attached to the selected task.
+\item A persistent view of unfinished work and prerequisite order.
+\end{itemize}
+\topic{Potential barriers}
+A learner already has a calendar, notes, and preferred educational sources.
+Entering the same information again creates friction. Difficulty ratings may
+feel arbitrary. Generated explanations may require checking. A schedule
+that repeatedly needs correction may create more work than it removes.
+
+These barriers suggest an adoption experiment: ask learners to plan the
+same realistic week using their current method and the prototype. Record
+time to a usable plan, corrections, and willingness to continue. The study
+should avoid coaching one condition more heavily than the other.
+
+Switching cost is not only data migration. It includes trusting a new
+workflow near an examination deadline. For that reason, the proposed pilot
+should allow parallel use with existing tools and exportable task summaries.
+Users should not need to abandon reliable resources to evaluate the product.
+
+A successful result would show repeated use after novelty fades. Initial
+enthusiasm and attractive generated content are useful feedback, but neither
+is sufficient evidence of durable workflow adoption.
+
+\clearpage
+% PAGE 17
+\subsection{Feasibility and delivery constraints}
+Technical feasibility is partly demonstrated by the existing application
+structure: the repository contains routes, components, actions, persistence
+logic, and mathematical modules. This establishes an implementation basis,
+not operational proof for a particular deployment environment.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Dimension} & \textbf{Feasibility consideration}\\
+\midrule
+Engineering & Existing TypeScript modules reduce the need for a second runtime.\\
+Content & Generated material requires schema checks and subject review.\\
+Operations & LLM availability, quotas, and retries can affect responsiveness.\\
+Economics & Generation volume and support time must fit the price model.\\
+Research & Small cohorts can test usability but cannot establish broad learning gains.\\
+\bottomrule
+\end{tabularx}
+The main delivery constraint is reliability across handoffs. If roadmap
+creation succeeds but task persistence fails, the learner sees a plan that
+cannot be scheduled. If scheduling succeeds but content generation fails,
+the next action is blocked. If completion updates mastery without evidence,
+progress becomes difficult to interpret.
+
+Feasibility should therefore be evaluated as a complete journey. A polished
+single screen or successful standalone generation call is not enough.
+Operational checks must include recovery from partial failure and repeat
+requests.
+
+The proposed first pilot should limit concurrency and subject coverage,
+retain useful deterministic functions when the LLM is unavailable, and
+record unresolved failures. This creates an achievable operating envelope
+and a more informative basis for expansion than an unrestricted launch.
+
+\clearpage
+% PAGE 18
+\subsection{Market evidence gaps and decisions}
+The current evidence supports a product concept and an implementation
+inventory. It does not establish purchase intent, retention, institutional
+demand, or measurable academic improvement. These gaps should guide the
+next experiment rather than be filled with invented survey percentages.
+
+\topic{Questions that need evidence}
+\begin{enumerate}
+\item How often do learners change a plan because tasks are harder than
+expected?
+\item Which part of the workflow causes the most avoidable effort?
+\item Do learners prefer automatic allocation, suggested allocation, or a
+manual plan with warnings?
+\item Which generated formats are useful enough to revisit?
+\item What payment level, if any, is justified by repeated use?
+\end{enumerate}
+A useful decision register connects each question to a product choice. For
+example, if task estimates dominate correction time, the team should improve
+calibration before adding another content format. If learners value the
+roadmap but reject rigid scheduling, the allocation interface may need more
+negotiation and transparency.
+
+No single questionnaire can answer all these questions. Interviews explain
+motives, task-based usability sessions reveal interaction problems, and a
+multiweek pilot measures return behavior. Payment experiments require a
+real offering with clearly stated limits.
+
+The market conclusion is therefore conditional: Axiom has a plausible
+place in the study-workflow category, but commercial viability remains
+unverified. The next milestone is a focused pilot that produces observable
+behavior and costs. It is not a larger market-size slide or an unsupported
+claim of universal student demand.
+
+\clearpage
+% PAGE 19
+\section{Customer Research}\label{ch:3}
+\subsection{Research objectives and evidence policy}
+Customer research should test the project assumptions with learners rather
+than merely collect positive reactions to an AI demonstration. The first
+research objective is to understand current planning behavior. The second
+is to observe whether the prototype improves a concrete study workflow.
+The third is to identify circumstances in which its recommendations should
+be rejected or corrected.
+
+\topic{Research questions}
+\begin{itemize}
+\item How do learners choose the next task when several deadlines compete?
+\item How do they estimate difficulty and available study capacity?
+\item What makes a timetable feel realistic enough to follow?
+\item Which evidence do they accept as proof of understanding?
+\item What information are they comfortable sharing with a learning tool?
+\end{itemize}
+\topic{Evidence policy for this report}
+No completed participant study, interview transcript, or response dataset
+was supplied as validated research evidence. This chapter therefore defines
+a protocol and example instruments. Personas are hypothetical. Proposed
+sample sizes are planning targets. No response percentages or satisfaction
+scores are reported as observed results.
+
+Research records should distinguish participant statements from researcher
+interpretations. A statement such as ``I would use this'' is intention;
+opening the plan on several later days is behavior. Both are informative,
+but they answer different questions.
+
+Before collecting data, the team should define the purpose, retention period,
+and access permissions. Participation should not affect academic evaluation.
+Feedback should be requested without pressure to endorse the project, and
+learners should be able to withdraw identifiable contributions.
+
+\clearpage
+% PAGE 20
+\subsection{Hypothetical learner personas}
+Personas organize assumptions so they can be challenged. They are not
+representative survey profiles and should not be used to claim that all
+learners in a segment behave alike.
+
+\topic{Persona A: deadline-driven student}
+A student has several technical subjects and a nearby examination. The
+student wants to know which topics remain, which are prerequisites, and
+what fits around classes. The main concern is omission: an attractive plan
+is not useful if important syllabus material disappears.
+
+\topic{Persona B: project-based learner}
+A learner is building an application while learning the underlying tools.
+Requirements change as implementation progresses. The learner values a
+roadmap that can be revised and concise content tied to the immediate task.
+The main concern is interruption by irrelevant generated material.
+
+\topic{Persona C: part-time upskiller}
+A working learner has irregular evening availability and limited tolerance
+for setup. Small, resumable sessions are more useful than a long daily plan.
+The main concern is being judged as unsuccessful when work commitments
+change.
+
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Persona} & \textbf{Priority workflow} & \textbf{Research check}\\
+\midrule
+A & Syllabus to revision plan. & Can missing topics be detected?\\
+B & Goal to prerequisite task. & Can the roadmap adapt safely?\\
+C & Short window to useful session. & Can the session resume easily?\\
+\bottomrule
+\end{tabularx}
+These personas suggest different success measures. Coverage matters for A,
+relevance for B, and low interaction cost for C. A single engagement metric
+would hide these differences. Early interviews should determine which
+persona best matches the reachable pilot group.
+
+\clearpage
+% PAGE 21
+\subsection{Semi-structured interview protocol}
+A proposed discovery round could involve eight to twelve adult learners
+from the intended initial segment. This range is an operational suggestion,
+not a statistical claim about representativeness. Recruitment should include
+people with different planning habits, including those who rarely use
+productivity software.
+
+\topic{Suggested interview sequence}
+\begin{enumerate}
+\item Ask the learner to describe the most recent difficult study week.
+\item Request a walkthrough of the tools and notes used to plan it.
+\item Identify a task that was delayed, abandoned, or underestimated.
+\item Ask how the learner decided whether a topic was understood.
+\item Show a short prototype task only after discussing current behavior.
+\item Ask what would make the recommendation untrustworthy or unusable.
+\end{enumerate}
+The interviewer should ask for specific examples rather than general
+agreement. ``Tell me about the last time your plan changed'' is more useful
+than ``Would adaptive scheduling help you?'' The latter embeds the desired
+answer in the question.
+
+With consent, notes can be coded into themes such as estimation difficulty,
+context switching, source trust, schedule correction, and revision needs.
+The analysis should preserve contradictory cases. A learner who dislikes
+automatic scheduling may reveal an important control requirement.
+
+Interview findings should produce decisions with confidence levels. For
+example, repeated difficulty entering commitments may justify simplifying
+onboarding. One enthusiastic response should not justify a new pricing tier.
+The final research summary should report recruitment method, participant
+count, questions, limitations, and how each finding changed the product.
+
+\clearpage
+% PAGE 22
+\subsection{Proposed survey questionnaire}
+A short questionnaire can describe the pilot cohort and identify interview
+candidates. The following instrument is proposed; it has not been
+administered as part of this report.
+
+\begin{enumerate}
+\item What is your current learning context: full-time study, employment,
+independent learning, or another context?
+\item During the last seven days, on how many days did you create a study
+plan?
+\item Which tools did you actually use to plan and record learning?
+\item How often did a planned task take substantially longer than expected?
+Use: never, once, several times, or not sure.
+\item What most often prevented completion: time, difficulty, unclear next
+step, missing prerequisites, interruptions, or another reason?
+\item How do you currently check understanding: recall, practice questions,
+projects, explanations to others, or completion alone?
+\item Which format would you choose for a specific ten-minute revision task:
+concise notes, flashcards, an example, a narrative, or another format?
+\item How comfortable are you sharing schedule windows and syllabus text?
+Use a five-point scale and allow an explanation.
+\item After trying the prototype, which task required the most correction?
+\item What would you remove or change before using it again?
+\end{enumerate}
+Optional payment questions should describe a concrete package with limits.
+Asking only whether the learner would pay for ``better learning'' produces
+weak evidence because the offer is undefined.
+
+Results should include denominators and nonresponses. If ten of twenty
+respondents choose an option, report that count and its recruitment context.
+Do not generalize a convenience sample to the national student population.
+Open-text responses should be anonymized before inclusion in a report.
+
+\clearpage
+% PAGE 23
+\subsection{Task-based usability study and pilot design}
+The proposed usability study asks participants to complete realistic tasks
+with their own commitments or a standardized fictional schedule. A shared
+scenario is useful for comparing interaction problems; personal scenarios
+are useful for evaluating relevance. These purposes should be separated.
+
+\topic{Core tasks}
+\begin{enumerate}
+\item Add three tasks with different priorities and deadlines.
+\item Enter one fixed commitment and one unavailable window.
+\item Generate a schedule and explain the placement of a selected task.
+\item Open learning material and identify one concept to revise.
+\item Record a progress change and find the updated plan.
+\end{enumerate}
+Record task completion, assistance, corrections, and time to a usable result.
+Screen recording should be optional and avoid capturing credentials or
+private syllabus content unnecessarily.
+
+A subsequent two-week pilot could involve twenty to thirty consenting adult
+learners. This is a proposed feasibility cohort, not a powered experiment
+for educational effectiveness. The pilot can measure repeat visits, plan
+corrections, generation failures, support requests, and perceived control.
+
+For a learning-outcome study, use a pretest, immediate posttest, and delayed
+assessment with comparable material. Randomization or a suitable comparison
+design would be needed before attributing gains to the application. The
+team should distinguish studying with the tool from simply spending more
+time on a topic.
+
+Pilot exit criteria must be set before results are inspected. Otherwise,
+the definition of success can drift toward whichever metric happens to look
+favorable.
+
+\clearpage
+% PAGE 24
+\subsection{Analysis, interpretation, and research limitations}
+Research analysis should combine behavior, technical logs, and participant
+explanations. Each source has limitations. Logs show that a button was
+pressed, not why. Interviews explain decisions but depend on recall. A
+knowledge test samples understanding but may not represent a complete skill.
+
+\topic{Suggested analysis table}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Question} & \textbf{Evidence} & \textbf{Decision supported}\\
+\midrule
+Is onboarding manageable? & Completion and correction records. & Simplify or defer fields.\\
+Is scheduling useful? & Repeated plan use and manual changes. & Adjust defaults and controls.\\
+Is content dependable? & Subject review and error reports. & Improve grounding and validation.\\
+Is value recurring? & Cohort retention and interviews. & Continue, narrow, or stop pilot.\\
+\bottomrule
+\end{tabularx}
+A useful report should include negative and inconclusive findings. For
+example, higher retention among already organized learners may mean the
+tool reinforces an existing habit rather than helping those with the
+greatest planning difficulties.
+
+The main limitations of a campus pilot are convenience sampling, small
+cohort size, novelty effects, subject dependence, and researcher involvement.
+The team may also influence behavior by providing support that would be
+unavailable in an ordinary release.
+
+The research deliverable should be a decision record with evidence links,
+not only a satisfaction chart. It should identify what changed, what remains
+uncertain, and what the next study must resolve. Until such research is
+completed, the report's customer conclusions remain explicit hypotheses.
+
+\clearpage
+% PAGE 25
+\section{Competitor Analysis}\label{ch:4}
+\subsection{Alternative categories and comparison method}
+The relevant competitor is often a combination of tools. A learner may
+plan in a calendar, maintain notes in a workspace, follow a course platform,
+and revise with flashcards. Axiom should therefore be compared against
+the complete job of organizing and completing study, not merely against
+other products labeled as AI tutors.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Alternative} & \textbf{Primary role in the learning workflow}\\
+\midrule
+Course platforms & Structured material, programs, and topic instruction.\\
+Flashcard systems & Repeated recall and review scheduling.\\
+General workspaces & Notes, databases, tasks, and coordination.\\
+Calendars and planners & Time allocation and commitments.\\
+General AI assistants & Flexible explanations and content transformation.\\
+\bottomrule
+\end{tabularx}
+The comparison uses public product descriptions and an explicit scope rule:
+absence of a feature from a landing page is not proof that the product lacks
+it. Accordingly, this report compares product emphasis rather than making
+unsupported claims about exhaustive capability.
+
+No competitor pricing is used in the financial model. Prices and packages
+change, and a student may already have access through an institution.
+Axiom's proposed price is an assumption to test, not a conclusion
+inferred from an incomplete price comparison.
+
+The strongest practical benchmark is the learner's current process. If the
+prototype does not reduce correction effort or improve clarity relative to
+that process, integration alone is not a defensible advantage. Comparative
+research should measure actual tasks, setup burden, trust, and return use.
+
+\clearpage
+% PAGE 26
+\subsection{Course platforms and structured learning}
+Coursera publicly presents courses, certificates, and degrees, including
+programs from universities and companies. This makes it a relevant example
+of structured resource delivery. Its presence demonstrates that learners
+already have access to organized instructional material; Axiom should
+not assume that content availability alone is the unmet need.
+\source{Coursera product overview: \url{https://www.coursera.org/}.}
+
+\topic{Relationship to the project}
+Axiom's proposed role is to coordinate what a learner studies and when,
+then provide task-linked assistance. It could complement existing courses by
+helping a learner organize prerequisites and revision. It should not claim
+to replace accredited instruction or the subject expertise behind a mature
+course library.
+
+The current repository contains generated course skeletons and slide-level
+content. That is technically different from maintaining a reviewed catalog
+with consistent outcomes and assessment. A generator can create a plausible
+sequence while still omitting a key concept or introducing an incorrect
+example.
+
+\topic{Competitive implications}
+The team should assess whether users value scheduling around existing
+resources more than generating new resources. If so, linking trusted material
+may create more value than expanding generation formats. A pilot should
+allow participants to bring their preferred reference source and record
+when generated content is insufficient.
+
+The project can be positioned as a learning workflow layer with transparent
+allocation rather than as a universal content provider. That narrower claim
+is both more accurate and easier to evaluate with the current implementation.
+It also allows cooperation with existing educational resources where their
+terms and access permissions permit it.
+
+\clearpage
+% PAGE 27
+\subsection{Flashcards and focused revision tools}
+Anki describes itself as a flashcard program that helps users spend more
+time on challenging material and less on familiar material. It also lists
+synchronization, media support, customization, and extensions. These
+features make it a relevant benchmark for focused revision workflows.
+\source{Anki product overview: \url{https://apps.ankiweb.net/}.}
+
+\topic{What the comparison reveals}
+Axiom includes flashcard generation and a task-specific flashcard route.
+This establishes a revision format inside the application, but it does not
+prove equivalence to a mature spaced-review system. Generation quality,
+review timing, response history, and long-term retention are separate
+engineering and research questions.
+
+A useful division is between creating a card and deciding when that card
+should reappear. The first is a content problem. The second is a memory
+modeling problem. The present project should not label a flashcard interface
+as validated adaptive recall scheduling without evidence of that second
+layer.
+
+\topic{Product opportunity}
+The proposed advantage is continuity: the same task can lead to a lesson,
+a short explanation, and revision material while retaining subject and
+schedule context. This can reduce coordination effort if learners actually
+use more than one format.
+
+Evaluation should compare the quality and usefulness of generated cards,
+not simply count how many cards can be produced. Good cards should test
+one idea, avoid ambiguous wording, and support verifiable answers. A small,
+reviewed deck is a stronger pilot artifact than a large unexamined deck.
+Any export or integration with external tools remains future work unless
+implemented and tested.
+
+\clearpage
+% PAGE 28
+\subsection{Workspaces, calendars, and general assistants}
+Notion's public product page emphasizes capturing context, finding answers,
+and automating work with AI. It represents the broad workspace category in
+which users combine information and tasks. A learner may already maintain
+a useful study system in such a workspace.
+\source{Notion product overview: \url{https://www.notion.com/product}.}
+
+Calendars and ordinary task lists are additional alternatives even when
+they offer no learning-specific logic. They have the advantage of familiarity
+and low switching cost. General AI assistants can also explain a difficult
+topic quickly, so Axiom must justify the additional structure it asks
+users to maintain.
+
+\topic{Comparison based on the job to be done}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Learner job} & \textbf{Axiom hypothesis}\\
+\midrule
+Find the next task & Ranking and prerequisites reduce repeated decisions.\\
+Fit work into a day & Explicit section estimates make capacity visible.\\
+Open useful material & Task routes preserve topic context.\\
+Review progress & Reports connect planned and observed behavior.\\
+\bottomrule
+\end{tabularx}
+These are hypotheses to test against existing tools, not claims that those
+tools cannot support similar workflows. Custom workspace templates may
+already solve part of the problem for experienced users.
+
+The practical question is whether specialized defaults help enough to offset
+onboarding effort. If a learner spends more time adjusting axiom estimates
+than planning manually, the proposed specialization needs revision. A fair
+comparison includes that correction cost instead of measuring only the
+speed of the initial generated output.
+
+\clearpage
+% PAGE 29
+\subsection{Capability comparison and current limitations}
+The table below compares categories by their typical emphasis. It is not
+an exhaustive feature audit or a claim that every product in a category
+behaves identically. Axiom's column describes the inspected project,
+including limitations.
+
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Dimension} & \textbf{Common alternative emphasis} & \textbf{Axiom status}\\
+\midrule
+Instruction & Course platforms organize reviewed resources. & Several generation formats exist; review evidence is incomplete.\\
+Revision & Flashcard tools focus on recall workflows. & Card generation and viewing exist; validated memory scheduling is unverified.\\
+Planning & Calendars emphasize time and commitments. & Axiom cost and section allocation exist with fallback exceptions.\\
+Progression & Courses and tutors use varied completion rules. & Roadmap states exist; assessed mastery is incomplete.\\
+Discovery & News and social sources show topical activity. & Trend scoring exists; learning ROI is proposed.\\
+\bottomrule
+\end{tabularx}
+A defensible comparison should include failure behavior. Can the user still
+study if a provider is unavailable? Can the plan explain an infeasible task?
+Can progress be corrected when an assessment is wrong? These questions
+matter more than a binary list of AI features.
+
+The current project is best described as an integrated prototype with
+substantial implementation. Its competitive case depends on completing the
+constraint and evidence loops. A unified interface is useful, but strict
+budget enforcement, grounded content, and trustworthy mastery are the
+features most likely to make the workflow dependable.
+
+\clearpage
+% PAGE 30
+\subsection{Positioning and defensibility}
+The proposed positioning is: a transparent study-planning workspace that
+connects a learner's next task to suitable learning material. This statement
+is intentionally narrower than promising optimal learning or automatic
+academic success.
+
+\topic{Potential sources of defensibility}
+\begin{enumerate}
+\item Reliable task-to-session continuity with minimal repeated setup.
+\item Understandable allocation rules and correction controls.
+\item High-quality subject-specific evaluation and reference material.
+\item Historical feedback that improves estimates without hiding its basis.
+\end{enumerate}
+None of these becomes a durable advantage merely because the repository
+contains an LLM integration. Models and interfaces are available to many
+teams. The harder work is maintaining a reliable learning process across
+changing user circumstances and uncertain generated output.
+
+The project should avoid collecting more personal data simply to create a
+commercial barrier. Defensibility should come from usefulness, trust,
+portability, and quality. Learners should be able to understand and export
+their own task and progress records.
+
+An early positioning test can show a short message and ask learners to
+explain what they expect the product to do. If they interpret ``cognitive''
+as brain monitoring or a medical claim, the wording needs correction.
+If they expect fully assessed progression, the current manual completion
+behavior must be disclosed.
+
+The competitive conclusion is conditional: the integrated allocation-and-
+delivery workflow is a plausible differentiator. Evidence of better
+completion, lower coordination effort, and reliable use must establish
+whether that differentiation matters to learners.
+
+\clearpage
+% PAGE 31
+\section{Business Model}\label{ch:5}
+\subsection{Value proposition and the product promise}
+Axiom proposes to help learners turn a goal into a realistic next study
+action. Its value is the connection between planning and delivery: tasks
+have explicit estimates, a schedule allocates them, and learning formats
+are available from the task context.
+
+\topic{Proposed customer value}
+\begin{itemize}
+\item Less repeated coordination between a syllabus, task list, and content.
+\item Clearer visibility into workload assumptions and unfinished work.
+\item Multiple explanations or revision formats for a selected topic.
+\item A roadmap that can eventually use assessment evidence for progression.
+\end{itemize}
+The last item is a planned strengthening of the current behavior. The
+existing completion path can assign mastery directly, so the product should
+not sell independent mastery verification as a completed capability.
+
+\topic{Promise boundaries}
+The service should promise a usable workflow, not guaranteed examination
+results. Axiom units should be presented as adjustable planning estimates.
+Generated material should be reviewable and correctable. Trend information
+should support discovery without displacing the learner's syllabus or
+prerequisite obligations.
+
+A narrow promise also improves economics. If the product attempts unlimited
+content generation across every subject, support and verification costs may
+become unpredictable. A focused subject pilot can establish which workflow
+creates recurring value before adding breadth.
+
+The business model remains proposed. The repository does not establish an
+active subscription service, payment processing implementation, or audited
+customer revenue. Pricing and packaging in this report are explicit planning
+choices for future validation.
+
+\clearpage
+% PAGE 32
+\subsection{Customer relationships and proposed packaging}
+A proposed individual plan could combine a free planning workflow with a
+limited paid content allowance. The intent is to let learners evaluate the
+allocation model before paying for generation volume. This is a packaging
+hypothesis, not a description of an implemented billing system.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Proposed package} & \textbf{Possible scope}\\
+\midrule
+Pilot access & Small cohort, limited subjects, feedback sessions, and clear usage caps.\\
+Basic planning & Task management, schedule review, and existing progress records.\\
+Individual learning & Planning plus a defined allowance of generated learning material.\\
+Institutional pilot & Separately negotiated support, governance, and aggregate evaluation.\\
+\bottomrule
+\end{tabularx}
+The financial model uses INR~149 per paid user-month as a hypothetical
+individual price. It does not establish willingness to pay. Any allowance
+should be defined in terms learners understand, such as generated sessions
+or document limits, while internal accounting tracks tokens and provider
+costs.
+
+Customer relationships should emphasize transparent limits and easy exit.
+Learners need to know what happens to saved material when an allowance is
+used up or a subscription ends. Essential access to their own task records
+should not depend on generating more content.
+
+A campus pilot should begin without complex tiering. Too many plans make
+feedback difficult to interpret. The first question is whether the workflow
+is useful repeatedly; packaging can then reflect measured costs and usage
+patterns rather than speculative feature bundles.
+
+\clearpage
+% PAGE 33
+\subsection{Delivery activities and resource requirements}
+The service requires more than a website and an API key. Core activities
+include maintaining the scheduling logic, reviewing content behavior,
+operating persistence, handling failures, and supporting learners who need
+to correct a plan.
+
+\topic{Key activities}
+\begin{enumerate}
+\item Maintain task contracts, schema compatibility, and state transitions.
+\item Validate generated content structures and manage provider failures.
+\item Review subject examples and assessment quality.
+\item Monitor cost, latency, and unsuccessful requests.
+\item Gather consented feedback and convert it into product decisions.
+\end{enumerate}
+\topic{Key resources}
+The existing Next.js codebase, mathematical modules, prompt templates,
+database schema, and UI components form the technical base. Human resources
+include development time, subject review, and user support. These resources
+have costs even if student contributors do not charge cash during a pilot.
+
+A useful operating principle is that deterministic work should remain useful
+when generation is unavailable. Existing tasks and schedules should not
+require an LLM call merely to be viewed. Content should be saved and reused
+where permitted, rather than regenerated unnecessarily.
+
+The team should distinguish product operations from research operations.
+Pilot feedback and identifiable research notes require their own access
+and retention rules. They should not be mixed into ordinary production
+logs or prompts.
+
+Business feasibility depends on keeping these activities manageable. A
+small supported cohort with bounded generation provides a more realistic
+starting point than an unrestricted public service with no measured support
+capacity.
+
+\clearpage
+% PAGE 34
+\subsection{Partners, dependencies, and channel relationships}
+Potential partners include educators who review subject material, student
+communities that help recruit a pilot, and institutions willing to evaluate
+a limited learning workflow. These are possible relationships; no signed
+partnership is asserted.
+
+\topic{Technical dependencies}
+The active application depends on a Next.js hosting environment, PostgreSQL
+connectivity, and a Google Gen AI integration. Trend discovery can depend
+on news and social-source availability. RAG utilities can refer to an
+optional backend. Each dependency needs an operating assumption and a
+failure policy.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Dependency} & \textbf{Business implication}\\
+\midrule
+LLM provider & Variable usage cost, model changes, quotas, and outages.\\
+Database and hosting & Fixed and usage-based operating commitments.\\
+Content sources & Access permissions, attribution, and source freshness.\\
+Subject reviewers & Quality improves only if review time is budgeted.\\
+Pilot channels & Recruitment access does not imply learner retention.\\
+\bottomrule
+\end{tabularx}
+Provider flexibility is a proposed architecture improvement, not a reason to
+ignore the current implementation. The inspected helper is centered on the
+Google SDK. A future wrapper can isolate provider selection and retries,
+but it must preserve consistent session and assessment contracts.
+
+Channel relationships should not pressure students to participate or share
+private schedules. A mentor or institution may introduce the pilot, while
+each learner independently chooses whether to use it. Aggregate feedback
+should avoid exposing personal study patterns without permission.
+
+\clearpage
+% PAGE 35
+\subsection{Operating workflow and support model}
+A proposed operating cycle begins with a bounded cohort and explicit usage
+limits. The team reviews failures and learner corrections before expanding
+features or recruitment. This aligns development effort with observed
+workflow problems.
+
+\topic{Weekly operating cycle}
+\begin{enumerate}
+\item Review failed scheduling, generation, and persistence operations.
+\item Examine repeated user corrections and misunderstood explanations.
+\item Audit a sample of generated material for factual and structural errors.
+\item Review usage cost per active learner and unresolved support requests.
+\item Choose a small set of fixes and verify them before the next cohort.
+\end{enumerate}
+Support should distinguish ordinary study questions from software failures.
+The product is a learning tool, so some uncertainty is expected in the
+subject matter. However, incorrect content, missing tasks, and invalid
+progression are product defects and require a clear correction path.
+
+A proposed support record should include a task or session identifier,
+error category, affected version, and resolution. It should avoid copying
+unnecessary personal documents into issue trackers. When generated material
+is corrected, the learner should be able to identify the updated version.
+
+The operating model should also define what happens during outages. A
+learner should retain access to existing tasks and saved content. Requests
+that fail before completion should not silently consume a user-facing
+allowance. These policies require implementation work but should be decided
+before charging users.
+
+The report does not assume an existing support organization. It identifies
+the minimum activities needed for a credible paid or institutional pilot.
+
+\clearpage
+% PAGE 36
+\subsection{Business-model canvas and validation priorities}
+The business-model canvas below is a proposed summary. It organizes
+assumptions rather than reporting a validated venture.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Canvas element} & \textbf{Axiom proposal}\\
+\midrule
+Customer segments & Adult students and technical self-learners initially.\\
+Value proposition & A feasible next task connected to useful learning material.\\
+Channels & Campus communities, demonstrations, referrals, and mentors.\\
+Relationships & Self-service planning with bounded pilot support.\\
+Revenue & Hypothetical individual subscription; later institutional pilots.\\
+Resources & Application, allocation rules, prompts, review time, and infrastructure.\\
+Activities & Development, quality review, operations, and learner research.\\
+Partners & Potential subject reviewers and pilot institutions.\\
+Costs & Generation, hosting, database, support, and quality assurance.\\
+\bottomrule
+\end{tabularx}
+\topic{Validation order}
+First verify that learners can create and follow a useful plan. Next verify
+that generated material saves effort without creating unacceptable review
+burden. Then measure recurring usage, cost, and willingness to pay. This
+order reduces the chance of optimizing pricing around a workflow that
+learners do not retain.
+
+The most uncertain assumptions are recurring value, correction effort,
+and support cost. They deserve more attention than a speculative feature
+roadmap. If a narrow cohort cannot repeatedly use the core flow, a larger
+catalog or more acquisition spending is unlikely to solve the underlying
+problem.
+
+The business model should therefore remain revisable. A successful outcome
+may be a focused planning assistant, a revision tool, an institutional
+support layer, or a decision not to commercialize the current design.
+
+\clearpage
+% PAGE 37
+\section{Unit Economics and Financial Projections}\label{ch:6}
+\subsection{Financial model and assumptions}
+This chapter is an illustrative operating model for a possible paid service.
+It is not a supplier quotation, investment recommendation, revenue statement,
+or proof of demand. Every amount is an assumption chosen to make the
+arithmetic reproducible. Current provider prices are deliberately not
+represented by these figures.
+
+\begin{tabularx}{\linewidth}{@{}lrl@{}}
+\toprule
+\textbf{Assumption} & \textbf{Value} & \textbf{Unit}\\
+\midrule
+Individual price & 149 & INR per paid user-month\\
+Generated sessions & 40 & Per paid user-month\\
+Generation allowance cost & 0.50 & INR per session\\
+Other variable cost & 15 & INR per paid user-month\\
+Fixed operating cost & 12,000 & INR per month\\
+Acquisition cost scenario & 120 & INR per new paid user\\
+\bottomrule
+\end{tabularx}
+The assumed generation cost bundles model usage for illustration. It does
+not imply that every content format, prompt length, or retry has the same
+real cost. Actual accounting should measure input tokens, output tokens,
+retries, storage, and provider-specific charges.
+
+The model excludes taxes, payment fees beyond the assumed allowance,
+refunds, founder salaries, and capital costs unless explicitly added.
+Accordingly, its operating surplus is not net profit. Free-user costs must
+also be budgeted separately; the paid-unit calculation does not make them
+disappear.
+
+Financial usefulness comes from exposing the dependencies. A small price
+can work only if generation and support remain bounded and enough learners
+retain the service. The following pages show how those assumptions change
+the result.
+
+\clearpage
+% PAGE 38
+\subsection{Variable cost and contribution per paid user}
+Under the base assumptions, the generation allowance costs:
+\[
+C_g = 40\times\text{INR }0.50=\text{INR }20.
+\]
+Adding INR~15 of other variable cost gives:
+\[
+C_v=20+15=\text{INR }35\quad\text{per paid user-month}.
+\]
+Contribution before fixed costs is therefore:
+\[
+M=P-C_v=149-35=\text{INR }114.
+\]
+The contribution margin ratio is:
+\[
+\frac{114}{149}\times100\approx76.51\%.
+\]
+This ratio is an arithmetic consequence of assumptions, not a measured
+margin from a live service.
+
+\topic{Why generation volume matters}
+A session is not a uniform unit internally. A short flashcard request can
+use fewer tokens than a slide deck with several generation stages. Failed
+requests and retries may incur cost even when no usable content reaches
+the learner. A real allowance should therefore be monitored against actual
+provider usage.
+
+\topic{Why support matters}
+The INR~15 allowance is intentionally simple. It could be exceeded quickly
+if users regularly need manual help correcting schedules or restoring
+progress. Support effort should be recorded in minutes and valued at an
+explicit labor rate, including student-team time during a pilot.
+
+The contribution calculation is useful only when usage limits, retry
+behavior, and support expectations are defined. Otherwise a subscription
+price appears predictable while its delivery cost remains open-ended.
+
+\clearpage
+% PAGE 39
+\subsection{Break-even and acquisition payback}
+With a fixed monthly operating assumption of INR~12,000 and contribution
+of INR~114, the paid-user break-even count is:
+\[
+N_{BE}=\left\lceil\frac{12{,}000}{114}\right\rceil=106.
+\]
+At 106 paid users, revenue is INR~15,794, variable cost is INR~3,710, and
+contribution is INR~12,084. After the assumed fixed cost, the simplified
+operating surplus is INR~84.
+
+\topic{Important exclusions}
+This threshold assumes no additional cost for free users, no founder salary,
+and no increase in infrastructure or support at that scale. If those costs
+are added, the required paid-user count rises. Break-even is therefore a
+scenario boundary, not a launch promise.
+
+Using an assumed acquisition cost of INR~120 per new paid user, simple
+contribution payback is:
+\[
+T_{payback}=\frac{120}{114}\approx1.05\text{ paid months}.
+\]
+This calculation ignores churn, acquisition overhead, delayed payment,
+and the time value of money. It should not be confused with lifetime value.
+A valid lifetime-value estimate requires retention evidence and a complete
+cost definition.
+
+The model highlights an immediate business requirement: reaching learners
+is insufficient if they do not activate, retain, and pay. The hypothetical
+30 paying users in Chapter 2 would contribute INR~3,420 monthly, leaving an
+INR~8,580 shortfall against the assumed fixed cost. A pilot can still be
+worthwhile as research, but it should not be described as self-financing
+under those assumptions.
+
+\clearpage
+% PAGE 40
+\subsection{Three-year operating scenarios}
+The following scenarios assume a constant price of INR~149, variable cost
+of INR~35, and fixed cost of INR~12,000 per month. Paid-user counts are
+assumed average monthly counts across each year, not year-end totals or
+validated forecasts.
+
+\begin{tabularx}{\linewidth}{@{}lrrr@{}}
+\toprule
+\textbf{Annual measure, INR} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3}\\
+\midrule
+Average paid users & 50 & 150 & 300\\
+Revenue & 89,400 & 268,200 & 536,400\\
+Variable cost & 21,000 & 63,000 & 126,000\\
+Contribution & 68,400 & 205,200 & 410,400\\
+Fixed cost & 144,000 & 144,000 & 144,000\\
+Operating balance & $-75,600$ & 61,200 & 266,400\\
+\bottomrule
+\end{tabularx}
+For example, Year 2 revenue is \(150\times149\times12\), while variable
+cost is \(150\times35\times12\). The cumulative three-year operating
+balance is INR~252,000 under these assumptions.
+
+This table excludes acquisition spending, taxes, salary, financing,
+refunds, and expansion costs. It must not be presented as net profit.
+Holding fixed costs constant while the cohort grows is a simplifying
+assumption that a real operating plan must revisit.
+
+A more realistic model would track monthly cohorts, churn, generation
+volume by format, and support demand. The three-year view is included to
+show the mechanics of scaling contribution, not to imply that growth follows
+a predictable path. Pilot evidence should replace the assumed user counts
+before the model informs spending decisions.
+
+\clearpage
+% PAGE 41
+\subsection{Sensitivity to usage, price, and fixed cost}
+Sensitivity analysis shows which assumptions deserve measurement. Keeping
+the price at INR~149, other variable cost at INR~15, and fixed cost at
+INR~12,000 gives the following generation-volume scenarios.
+
+\begin{tabularx}{\linewidth}{@{}lrrr@{}}
+\toprule
+\textbf{Sessions/user/month} & \textbf{Variable cost} & \textbf{Contribution} & \textbf{Break-even users}\\
+\midrule
+20 & 25 & 124 & 97\\
+40 & 35 & 114 & 106\\
+80 & 55 & 94 & 128\\
+\bottomrule
+\end{tabularx}
+All cost values in this table are INR and retain the assumed INR~0.50
+per generated session. Doubling the base generation allowance lowers
+contribution and increases the paid-user threshold.
+
+\topic{Price sensitivity}
+At an assumed price of INR~99 and variable cost of INR~35, contribution
+would be INR~64 and break-even would require 188 paid users. At INR~199,
+contribution would be INR~164 and break-even would require 74 paid users.
+These alternatives do not establish that learners would accept either
+price.
+
+\topic{Fixed-cost sensitivity}
+If the base fixed-cost allowance rises to INR~24,000, the base contribution
+requires 211 paid users. This illustrates why support and review labor
+cannot be ignored simply because hosting is initially inexpensive.
+
+The most important measurement is cost per useful completed learning
+interaction, not merely cost per API call. If repeated generation is needed
+to repair incorrect output, both delivery cost and learner effort rise.
+Improving quality can therefore be an economic improvement as well as an
+educational one.
+
+\clearpage
+% PAGE 42
+\subsection{Financial controls and validation plan}
+Before offering paid access, the team should replace the simplified model
+with observed usage and explicit supplier terms. A pilot cost ledger can
+record generation volume, failed requests, storage growth, support time,
+and infrastructure spending without storing unnecessary learning content.
+
+\topic{Recommended internal controls}
+\begin{enumerate}
+\item Set a monthly spending ceiling and per-user generation allowance.
+\item Track cost by content format and successful versus failed request.
+\item Prevent duplicate generation when a stable saved result is available.
+\item Review unexpectedly expensive sessions and retry loops.
+\item Separate research subsidies from recurring service revenue.
+\item Record refunds, free access, and manual support as real costs.
+\end{enumerate}
+Financial reporting should distinguish active users, paid users, and
+recognized revenue. A free pilot participant is not a paying customer.
+A subscription intention is not a collected payment. A single month with
+positive contribution is not proof of long-term viability.
+
+\topic{Decision gates}
+The venture should proceed from pilot to paid trial only when the core
+workflow is reliable enough to support a defined offer. Expansion should
+require evidence that retention, content quality, and contribution remain
+acceptable at the new cohort size.
+
+The chapter's conclusion is limited but useful: a low-price subscription
+could cover a small operating budget under bounded usage and sufficient
+paid retention. Whether those conditions hold is unknown. The next financial
+artifact should be a measured monthly cohort model, not a more elaborate
+forecast built on the same untested assumptions.
+
+\clearpage
+% PAGE 43
+\section{Marketing and Go-to-Market Strategy}\label{ch:7}
+\subsection{Positioning and communication principles}
+The proposed message is straightforward: Axiom helps a learner choose
+a realistic next task and open material for that task. Marketing should
+show the actual workflow rather than use broad claims about transforming
+education or measuring the brain.
+
+\topic{Messages that can be supported}
+\begin{itemize}
+\item The project combines task planning and several learning formats.
+\item Scheduling uses explicit mathematical estimates.
+\item Learners can inspect their tasks, profiles, and roadmap information.
+\item The prototype is being evaluated for reliability and usefulness.
+\end{itemize}
+\topic{Messages that require more evidence}
+Guaranteed grade improvement, clinically accurate energy estimation,
+automatic mastery verification, and strict end-to-end budget compliance
+are not supported by the current evidence. These claims should remain
+outside acquisition material until their specific requirements are met.
+
+A good demonstration begins with a realistic schedule and a small syllabus.
+It should include at least one difficult case, such as a task that exceeds
+a section estimate. Showing how the system handles infeasibility provides
+more useful information than a perfectly curated success path.
+
+The initial call to action should be a bounded pilot invitation with clear
+expectations. Learners should know the supported subjects, expected time
+commitment, data collected, and how to report problems. This approach can
+produce more useful feedback than a broad public launch that attracts users
+whose needs the prototype cannot yet serve.
+
+\clearpage
+% PAGE 44
+\subsection{Campus pilot and first users}
+A proposed campus pilot can use existing student communities to recruit a
+small, voluntary cohort. The report does not assert that any institution
+has approved such a pilot. Recruitment should begin only after the core
+workflow and data-handling terms are ready for review.
+
+\topic{Pilot sequence}
+\begin{enumerate}
+\item Select one subject or learning goal with reviewable material.
+\item Invite a small group of adult learners with varied planning habits.
+\item Explain the prototype's limits and obtain participation consent.
+\item Run an onboarding session using a realistic planning task.
+\item Provide a short feedback channel and regular issue review.
+\item Evaluate repeat use and correction effort after two weeks.
+\end{enumerate}
+The pilot should avoid using academic authority as pressure. A teacher or
+mentor may introduce the project, but participation and feedback must remain
+independent of grading or course privileges.
+
+A narrow cohort has practical advantages. Subject examples can be reviewed,
+common scheduling problems can be compared, and support demand can be
+observed. It also limits generalizability, which should be stated when
+results are reported.
+
+The objective is not to maximize signups. It is to learn whether users can
+obtain a useful plan and return to it without repeated intervention from
+the development team. A lower signup count with reliable follow-through
+is more informative than a large demonstration audience whose subsequent
+behavior is unknown.
+
+\clearpage
+% PAGE 45
+\subsection{Acquisition channels and experiment design}
+Potential acquisition channels include student-community demonstrations,
+peer referrals, mentor introductions, and short workflow videos. These are
+proposed channels, not established sources of users. Each should be tested
+with a clear outcome and a bounded effort budget.
+
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Channel} & \textbf{Experiment} & \textbf{Useful measure}\\
+\midrule
+Community demo & Show syllabus-to-plan workflow. & Consented pilot activation.\\
+Peer referral & Invite an existing learner's study partner. & Retained referred users.\\
+Mentor introduction & Review a subject-specific use case. & Appropriate cohort enrollment.\\
+Workflow video & Demonstrate one realistic task. & Completed first useful plan.\\
+\bottomrule
+\end{tabularx}
+Channel performance should include team time. A demonstration may have no
+advertising fee while requiring several hours of preparation and support.
+That effort belongs in acquisition cost when evaluating a repeatable model.
+
+Attribution should also remain modest. A learner may encounter the product
+through several channels. Early experiments can use a simple self-reported
+source and a registration tag rather than intrusive tracking.
+
+The most useful comparison is cost per retained learner, not cost per click.
+A channel that attracts curiosity about AI may produce many visits with
+little recurring study use. A smaller subject community may produce fewer
+visits but more actionable feedback.
+
+Acquisition spending should increase only after activation and retention
+are understood. Promoting an unreliable core flow scales support problems
+and weakens trust before the product has learned how to deliver value.
+
+\clearpage
+% PAGE 46
+\subsection{Activation and the first useful session}
+Activation should be defined as a meaningful learner outcome. Creating an
+account is a prerequisite, not proof that the product has helped. A proposed
+activation event is: the learner reviews a feasible plan, opens a relevant
+task, and identifies the next study action without assistance.
+
+\topic{Activation funnel}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[block] (a) {Enter a goal or a small syllabus};
+\node[block,below=of a] (b) {Review tasks and personal constraints};
+\node[block,below=of b] (c) {Inspect and accept a usable plan};
+\node[block,below=of c] (d) {Open relevant learning material};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (c)--(d);
+\end{tikzpicture}
+\end{center}
+The funnel should record where help was required. If learners cannot assign
+difficulty consistently, the product may need examples or defaults. If they
+do not understand an over-budget result, the explanation needs improvement.
+
+A first session should use a limited amount of material and preserve progress.
+Long onboarding and large generated roadmaps can create the appearance of
+sophistication while delaying the first useful action.
+
+Activation metrics should be paired with quality checks. Opening content is
+not a success if the task was infeasible or the explanation was wrong. A
+short learner confirmation and a sample content review can help interpret
+the event. The metric is proposed and must be validated before it becomes
+a business dashboard target.
+
+\clearpage
+% PAGE 47
+\subsection{Retention and learning-centered engagement}
+Retention should reflect recurring usefulness rather than pressure to stay
+online. A learner who studies efficiently and leaves may be better served
+than one who repeatedly regenerates explanations without understanding.
+The product should not equate time on screen with educational value.
+
+\topic{Proposed retention measures}
+\begin{itemize}
+\item Return to an existing plan on another study day.
+\item Completion or deliberate revision of a planned activity.
+\item Reuse of saved material without unnecessary regeneration.
+\item Lower correction burden across successive planning cycles.
+\item Continued perception of control and usefulness.
+\end{itemize}
+A cohort view is more informative than a total active-user count. For
+example, learners who joined during one week can be followed separately
+from later cohorts. Reports should show the original cohort size, the time
+window, and the retention definition.
+
+Notifications, if added, should support a user-chosen plan. They should be
+optional and avoid guilt-based language. A missed session may reflect work,
+health, or changing priorities rather than a motivational failure.
+
+Re-engagement should focus on plan repair. A learner returning after several
+days needs to see what remains relevant, what can be rescheduled, and which
+assumptions have changed. Automatically marking overdue work as failure
+would make the system less useful.
+
+No retention results are claimed here. The proposed approach gives the team
+a way to test whether the application creates durable value after the
+novelty of generated content has declined.
+
+\clearpage
+% PAGE 48
+\subsection{Rollout stages and expansion criteria}
+A staged rollout connects marketing with engineering readiness. Each stage
+should have a clearly defined scope and an exit decision. Increasing user
+count is not the only acceptable outcome; the team may narrow the product
+or delay expansion when reliability is insufficient.
+
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Stage} & \textbf{Scope} & \textbf{Exit evidence}\\
+\midrule
+Internal review & Fixed examples and known profiles. & Critical constraint cases understood.\\
+Supported pilot & Small cohort and limited subjects. & Core flow usable with recorded support.\\
+Paid trial & Defined allowance and support terms. & Measured cost and repeat value.\\
+Broader release & Larger cohort or additional subjects. & Reliability holds across the added scope.\\
+\bottomrule
+\end{tabularx}
+Illustrative pilot targets could include at least 80\% unassisted completion
+of the core task flow and zero unresolved unauthorized-data-access cases.
+These are proposed decision thresholds, not measured results. The team
+should choose final values before collecting the relevant data.
+
+Expansion requires subject coverage as well as infrastructure capacity.
+Adding a new discipline may change content-review needs, assessment design,
+and task estimation. It is not simply a configuration change.
+
+The go-to-market conclusion is therefore to earn wider distribution through
+reliable narrow use. Demonstrations should show what exists, recruitment
+should respect learner choice, and growth should follow evidence that the
+workflow remains useful and supportable. This is a practical route for a
+student project with limited operating resources.
+
+\clearpage
+% PAGE 49
+\section{SWOT, Risk, Privacy, and Ethics}\label{ch:8}
+\subsection{SWOT analysis}
+The SWOT analysis describes the current project and its plausible operating
+context. Strengths are implementation properties; opportunities and threats
+remain hypotheses about future use.
+
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\textbf{Strengths} & \textbf{Weaknesses}\\
+\midrule
+Transparent scheduling formulas and explicit task attributes. & Heuristic costs lack learner-specific validation.\\
+Several learning workflows in one Next.js application. & Content and session contracts are not yet unified.\\
+Existing persistence, roadmap, and reporting code. & Budget, mastery, and state rules have integration gaps.\\
+\midrule
+\textbf{Opportunities} & \textbf{Threats}\\
+\midrule
+Focused campus pilots and subject-specific workflows. & Established tools already cover parts of the job.\\
+Better assessment and feedback calibration. & Provider outages, changing models, and variable costs.\\
+Coordination with trusted learning resources. & Incorrect content or intrusive data practices can damage trust.\\
+\bottomrule
+\end{tabularx}
+The main implication is that the project should improve reliability before
+adding breadth. Existing modules provide a useful foundation, but a larger
+feature inventory does not close the central contract gaps.
+
+The strongest opportunity is a focused, reviewable workflow. The strongest
+threat is loss of trust when the interface implies guarantees the system
+does not enforce. Product communication should therefore make estimates,
+assessment evidence, and failure states visible.
+
+The SWOT should be updated after the pilot. If learners do not value
+scheduling, that result changes the opportunity. If content review consumes
+more effort than generation saves, it changes the cost and delivery model.
+The table is a decision aid, not a permanent description of the venture.
+
+\clearpage
+% PAGE 50
+\subsection{Technical and operational risks}
+The main technical risks occur where separate modules exchange assumptions.
+A valid task object may still carry stale urgency. A generated roadmap may
+contain plausible but incorrect dependencies. A successful schedule write
+may leave task state inconsistent if another update fails.
+
+\topic{High-priority risks}
+\begin{enumerate}
+\item Forced allocation can produce a negative remaining section budget.
+\item Completion can assign mastery without independent learner evidence.
+\item Model output can be valid JSON but structurally or factually wrong.
+\item Repeated generation or retries can increase latency and cost.
+\item Duplicated schema bootstrap paths can drift over time.
+\item Concurrent requests can produce stale schedules or duplicate work.
+\end{enumerate}
+The current Gemini helper includes in-process spacing and retry behavior.
+An in-memory limiter does not establish a deployment-wide quota across
+multiple server instances. The inspected rate-limit branch can continue
+without consuming the ordinary retry counter, so a bounded total deadline
+is an important future control.
+
+Operational risk also includes unavailable optional services. RAG utilities
+may refer to a backend, and trend sources may reject requests or return
+partial data. The UI should distinguish empty results from unavailable
+sources and should preserve previously saved learner work.
+
+Mitigation should be attached to acceptance criteria. For example, the
+budget fix is not complete merely because ordinary allocation checks cost;
+all fallback paths must be tested. Risk management is most useful when it
+identifies the exact failure trigger and the evidence needed to close it.
+
+\clearpage
+% PAGE 51
+\subsection{Personal data and governance requirements}
+The application can store names, email addresses, schedule preferences,
+commitments, learning goals, and progress-related observations. These data
+can reveal personal routines even when they are not medical records.
+The design should minimize collection and keep access tied to a clear purpose.
+
+\topic{Proposed governance requirements}
+\begin{itemize}
+\item Explain which fields are required and why they are used.
+\item Separate operational records from optional research participation.
+\item Limit access to private schedules and uploaded learning material.
+\item Define retention, correction, export, and deletion procedures.
+\item Avoid including credentials or unnecessary identity data in prompts.
+\item Record third-party processing dependencies in a readable notice.
+\end{itemize}
+The report does not assert compliance with a named privacy law or provide
+a legal opinion. A deployment must be reviewed against the actual users,
+locations, contractual terms, and applicable requirements at that time.
+Institutional use may introduce additional responsibilities beyond an
+individual prototype.
+
+Authentication is not a complete governance policy. A correctly signed
+session still requires user-scoped queries, safe logs, appropriate retention,
+and controlled administrative access. Likewise, a secure cookie does not
+protect data that is copied unnecessarily into model prompts or issue
+reports.
+
+A first adult-only pilot with limited data can reduce complexity while
+requirements are established. If minors or sensitive educational records
+are later included, the team should complete the relevant legal and
+institutional review before expanding collection.
+
+\clearpage
+% PAGE 52
+\subsection{Content integrity, attribution, and academic use}
+Generated explanations can be fluent and still incorrect. The project must
+therefore separate formatting success from instructional quality. JSON
+validation ensures a response can be parsed; it does not verify a theorem,
+code example, definition, or prerequisite relationship.
+
+\topic{Content integrity practices}
+\begin{enumerate}
+\item Ground explanations in selected reference material where available.
+\item Preserve source identifiers and distinguish quotations from generated
+paraphrases.
+\item Review worked examples and assessment answers in pilot subjects.
+\item Provide a way to flag, correct, and version inaccurate material.
+\item Avoid treating generated confidence as evidence of correctness.
+\end{enumerate}
+Uploaded material should be used only with appropriate access and
+permissions. Public availability does not automatically grant permission
+to redistribute an entire source. The product should support attribution
+and bounded context use rather than reproducing large documents without
+considering their terms.
+
+Academic-use messaging should encourage understanding, revision, and
+practice. A system that produces assessment submissions on behalf of a
+learner raises different concerns from one that explains a concept. The
+intended workflow should preserve learner responsibility and respect the
+rules of the relevant course or institution.
+
+The mastery design has a related ethical dimension. Reporting a learner as
+proficient based only on content viewing or a completion click can mislead
+both the learner and a mentor. Progress labels should describe the evidence
+actually collected, and uncertain assessments should permit review rather
+than silently restricting progression.
+
+\clearpage
+% PAGE 53
+\subsection{Accessibility and learner agency}
+A learning planner must be usable by people with different abilities,
+attention patterns, devices, and schedules. Personalization should not
+assume that every learner can maintain a consistent daily routine or
+interact comfortably with the same content format.
+
+\topic{Accessibility review areas}
+\begin{itemize}
+\item Keyboard access to task actions, dialogs, and roadmap controls.
+\item Readable text, contrast, focus indicators, and meaningful labels.
+\item Screen-reader alternatives for charts, matrices, and graph states.
+\item Resizable content and usable layouts on small screens.
+\item Text alternatives when voice or animation is unavailable.
+\item Clear errors that explain how to recover without losing work.
+\end{itemize}
+The existence of a voice or avatar component is not an accessibility audit.
+Voice can be helpful for some users and unsuitable for others. It should
+remain optional, and important actions should have equivalent visual and
+keyboard paths.
+
+Learner agency also requires correcting estimates and declining a
+recommendation. A low-energy report should not be interpreted as a moral
+failure. A missed deadline should lead to replanning options, not only a
+negative status label.
+
+The cognitive model should explain its limits in ordinary language. A
+learner should understand that difficulty ratings and axiom units are
+planning estimates. If the system blocks a proposed session, it should
+identify the constraint and provide a legitimate adjustment path, such as
+shortening the scope or choosing another window.
+
+These are proposed review requirements. This report does not claim that a
+formal accessibility evaluation has been completed.
+
+\clearpage
+% PAGE 54
+\subsection{Risk register and ownership}
+The register below summarizes material risks and the evidence needed to
+reduce them. Severity is qualitative and intended for project prioritization.
+Owners are roles to assign, not claims about the two authors' individual
+contributions.
+
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+\textbf{Risk} & \textbf{Priority} & \textbf{Mitigation} & \textbf{Closure evidence}\\
+\midrule
+Budget overflow & High & Remove unsafe forced placement. & All allocation paths preserve the invariant.\\
+Unproven mastery & High & Assess responses before unlock. & Boundary and evidence tests pass.\\
+Incorrect content & High & Ground, validate, and review. & Reviewed subject examples and correction flow.\\
+Cross-user access & High & Scope every record operation. & Two-user authorization tests.\\
+Provider failure & Medium & Bound retries and preserve work. & Timeout and recovery cases.\\
+Unexpected cost & Medium & Quotas and cost monitoring. & Measured cohort ledger.\\
+Poor usability & Medium & Task-based evaluation. & Recorded correction and assistance rates.\\
+\bottomrule
+\end{tabularx}
+Engineering ownership should cover budget, state, persistence, and provider
+behavior. Product ownership should cover claims, learner controls, and
+research decisions. Subject review should cover explanations and assessment
+quality. A small team may share these roles, but each decision still needs
+a clear responsible person.
+
+Risks should be reviewed after code changes and pilot findings. A mitigation
+that exists only in a design document does not close a risk in the deployed
+workflow. The register is most useful when linked to concrete test cases,
+issue records, and release decisions rather than maintained as a static
+academic table.
+
+\clearpage
+% PAGE 55
+\section{System Design}\label{ch:9}
+\subsection{Runtime architecture and module boundaries}
+The primary runtime is the Next.js application under \texttt{client/}.
+React components provide the browser interface; server actions handle
+application operations and persistence; TypeScript libraries contain the
+scheduler, content helpers, and trend logic. PostgreSQL stores application
+records. An optional Python trend sidecar is a future or separate operating
+path, not a mandatory dependency for the core scheduler.
+
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[block] (ui) {Browser: dashboard, tasks, roadmap, reports, learning views};
+\node[block,below=of ui] (next) {Next.js server: actions, authentication, application orchestration};
+\node[block,below=of next] (logic) {Deterministic scheduling and content / trend helpers};
+\node[block,below=of logic] (data) {PostgreSQL records and external generation / source services};
+\draw[arrow] (ui)--(next);\draw[arrow] (next)--(logic);\draw[arrow] (logic)--(data);
+\end{tikzpicture}
+\end{center}
+This diagram is a conceptual dependency view. Pure scheduling functions do
+not themselves query the database. Server orchestration loads records and
+passes values to them.
+
+The architectural target places LLM calls in API routes and database writes
+in server actions. The current repository does not consistently follow the
+LLM boundary: generation helpers under \texttt{lib/} import the Gemini
+helper, and actions call those helpers. The report records this as existing
+behavior and migration work.
+
+Keeping the deterministic core independent of network calls makes it easier
+to reproduce allocation decisions. Keeping persistence and model access
+behind explicit server boundaries reduces accidental coupling and clarifies
+which failures can affect a learner's saved state.
+\source{Local module inventory; Next.js App Router documentation, reference E1.}
+
+\clearpage
+% PAGE 56
+\subsection{End-to-end data flow}
+There are two principal task-creation paths. A learner can enter a task
+manually, or generated and extracted material can supply candidate tasks.
+Both paths should converge on the same validated task representation and
+scoring rules before persistence and scheduling.
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[block] (in) {Manual input / learning goal / uploaded material};
+\node[block,below=of in] (task) {Candidate topics and task attributes reviewed by learner};
+\node[block,below=of task] (save) {Server action: authenticate, validate, score, persist};
+\node[block,below=of save] (sched) {Scheduler: allocate, place in time, produce reasoning};
+\node[block,below=of sched] (learn) {Saved schedule $\rightarrow$ task-specific learning view};
+\draw[arrow] (in)--(task);\draw[arrow] (task)--(save);
+\draw[arrow] (save)--(sched);\draw[arrow] (sched)--(learn);
+\end{tikzpicture}
+\end{center}
+In the inspected implementation, tasks can be added to an unscheduled pool
+or added with immediate scheduling. The schedule action loads active tasks,
+profile constraints, and section weights, then persists the result as JSONB.
+Terminal states are excluded from ordinary active scheduling.
+
+A future assessed-session flow adds a separate feedback loop: session output,
+learner responses, assessment result, mastery persistence, and successor
+unlock. This loop must not be collapsed into a completion click.
+
+Each handoff needs an error result. Generated topics that fail to persist
+must not appear fully scheduled. A completed generation request that fails
+to save should be recoverable. The data-flow design is therefore also a
+failure-recovery design, not only a successful sequence of arrows.
+
+\clearpage
+% PAGE 57
+\subsection{Canonical contracts and type consistency}
+The canonical \texttt{Task} interface includes identity, name, type,
+difficulty, completion time, priority, state, optional subject and deadline,
+axiom cost, sequence, optional score metrics, scheduled slot, content type,
+and creation time. The inspected source uses \texttt{sequence}; some design
+notes use \texttt{order}. These names should not be treated as interchangeable
+without an explicit mapper.
+
+\begin{lstlisting}
+// Abbreviated description of the current domain contract.
+interface TaskSummary {
+  id: string;
+  name: string;
+  difficulty: number;
+  completionTime: number;
+  priority: "high" | "normal" | "low";
+  state: string;
+  etask: number;
+  sequence: number;
+}
+\end{lstlisting}
+The listing is an explanatory summary, not a replacement for
+\texttt{types.ts}. The actual domain includes more specific unions and
+optional fields.
+
+\topic{Boundary validation}
+Compile-time types do not validate untrusted JSON or database contents.
+Server operations should check finite numbers, accepted task types, duration
+bounds, valid dates, ownership, and allowed state transitions. Generated
+roadmaps also need unique identifiers, existing prerequisites, and cycle
+checks.
+
+Database rows use snake-case fields such as \texttt{completion\_time};
+components use camel-case fields such as \texttt{completionTime}. Mapping
+functions should preserve units and nullability. A field called ``duration''
+should not silently switch between minutes and slots.
+
+A clear contract layer reduces duplicated assumptions across generators,
+actions, the scheduler, and UI components. This is particularly important
+when the repository and planning documents have evolved at different times.
+
+\clearpage
+% PAGE 58
+\subsection{Persistence design and schema evolution}
+The inspected task bootstrap creates \texttt{tasks}, \texttt{section\_weights},
+\texttt{section\_performance}, and \texttt{schedules}. Other action modules
+manage users, reports, roadmaps, courses, and trend-related records.
+The current schedule table stores one latest schedule per user with JSONB
+arrays for days and unscheduled identifiers.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Record group} & \textbf{Purpose}\\
+\midrule
+Users and profile fields & Identity, preferences, windows, and commitments.\\
+Tasks & Learning work, score inputs, state, and placement metadata.\\
+Schedules & Latest generated plan and unscheduled task identifiers.\\
+Section data & Allocation weights and observed performance.\\
+Roadmaps and courses & Saved graph and generated course structures.\\
+Reports & Versioned baselines and daily observations.\\
+Trend cache and interests & Cached topic results and selected domains.\\
+\bottomrule
+\end{tabularx}
+The proposed \texttt{learning\_sessions}, \texttt{task\_mastery}, and
+\texttt{topic\_roi} records should not be confused with verified current
+tables. Their design is discussed in Chapter 11.
+
+PostgreSQL JSONB is useful for nested schedule and graph structures, while
+relational keys support identity and ownership. The database documentation
+explains JSONB's decomposed representation and query support.\par
+\source{PostgreSQL JSON types documentation, reference E4.}
+
+Schema bootstrap is currently distributed across modules. The authentication
+and task paths can describe different historical task-table shapes, including
+identifier types. An existing table is not reconciled merely by
+\texttt{CREATE TABLE IF NOT EXISTS}. A versioned migration plan is needed
+before claiming deployment-independent schema consistency.
+
+\clearpage
+% PAGE 59
+\subsection{Authentication, authorization, and state ownership}
+The authentication action uses bcrypt password hashing and signed JWT
+sessions. The login flow sets an HTTP-only token cookie with a one-hour
+lifetime, a same-site policy, and production-dependent secure handling.
+Protected routing and server actions inspect the session identity.
+These are visible implementation choices, not a completed security audit.
+
+\topic{Authorization must follow identity}
+A valid session identifies a user. Each task, roadmap, schedule, or course
+operation must also verify that the user owns the requested record. The
+client-provided task identifier is a lookup key, not proof of permission.
+
+\topic{State ownership}
+The feedback module defines allowed lifecycle transitions. For example,
+\texttt{unscheduled} can move to \texttt{scheduled}, and
+\texttt{in\_progress} can move to \texttt{completed}. Terminal states have
+restricted or empty successor lists.
+
+The intended architecture requires persistent state changes to use these
+rules. The inspected \texttt{updateTaskStateAndSlot} action accepts a string
+state and writes it directly after authentication. Therefore, the existence
+of \texttt{canTransition()} does not prove all writes enforce the state
+machine.
+
+A stronger operation would load the owned record, validate the requested
+transition, update conditionally, and record the event in one consistent
+unit of work. Concurrent updates should not silently overwrite a more recent
+state.
+
+Authorization and transition tests should use two users and conflicting
+requests. Testing only the ordinary UI path can miss direct action calls,
+stale clients, and malformed payloads. The report treats these checks as
+required validation, not as already completed results.
+
+\clearpage
+% PAGE 60
+\subsection{Deployment and environment design}
+The package manifest specifies Next.js~16.2.2, React~19.2.4, TypeScript,
+Biome~2.2.0, the Google Gen AI SDK, and the Vercel Postgres client. These
+are repository dependency declarations; the report does not claim they are
+the latest available versions.
+
+\topic{Core development commands}
+\begin{lstlisting}
+cd client
+npm install
+npm run dev
+npm run lint
+npm run build
+\end{lstlisting}
+A reproducible installation should use the checked-in lockfile and the
+appropriate clean-install command once dependency consistency is verified.
+Build success also depends on environment setup and any build-time access
+required by application modules.
+
+Relevant configuration includes a database connection, \texttt{JWT\_SECRET},
+and server-side \texttt{GEMINI\_API\_KEY}. Trend sources can require their
+own credentials. RAG helpers refer to \texttt{RAG\_BACKEND\_URL} where the
+optional service is used. Secret values are deliberately omitted.
+
+The current helper also references a public-prefixed key fallback. A
+production design should use server-only credentials and review the client
+bundle to ensure secrets are not exposed. A public-prefixed environment
+variable should not be relied on as a confidentiality boundary.
+
+The scheduler should run independently of model availability once its inputs
+are loaded. Deployment checks should cover database migrations, provider
+timeouts, session handling, and retrieval of saved work. This report does
+not claim a verified live URL or successful production deployment.
+
+\clearpage
+% PAGE 61
+\section{Implementation of the Current Platform}\label{ch:10}
+\subsection{Onboarding, dashboard, and task management}
+The repository contains routes for login, onboarding, and a dashboard with
+task, profile, report, feedback, roadmap, trends, and learning views. The
+component inventory includes task controls, schedule timelines, weekly
+views, matrix layouts, conflict panels, and reasoning displays.
+Code presence establishes implementation scope; it does not establish a
+complete runtime test of every route.
+
+\topic{Profile information}
+The profile model includes wake and sleep times, session style, switching
+buffer, deadline preference, peak-focus windows, low-energy windows, fixed
+commitments, exclusions, and recovery activities. These values give the
+scheduler more context than a list of empty calendar hours.
+
+\topic{Task entry paths}
+Manual tasks can be scored and saved to an unscheduled pool. Another action
+adds a task and runs scheduling immediately. Generated subtasks can be
+scored in a batch, persisted, and passed into the same scheduling flow.
+The distinction is important: adding a task does not always mean a new plan
+has already been accepted.
+
+\topic{Persistent and browser state}
+The application uses React state and context for interaction while server
+actions persist records. A browser representation may become stale after
+a failed mutation or another update. Therefore, the UI should reconcile
+server results rather than assume every optimistic change succeeded.
+
+The dashboard's purpose is to make the current plan actionable. Graphs and
+matrices are useful only when their task identities, labels, and state
+agree with the saved records. The integration tests in Chapter 12 focus on
+these cross-view consistency requirements.
+\source{\texttt{src/app/dashboard/}; \texttt{src/components/}; \texttt{actions/tasks.ts}.}
+
+\clearpage
+% PAGE 62
+\subsection{Axiom model and section-budget calculations}
+The energy module defines a default daily planning budget of 50 axioms.
+Default section weights are 0.40, 0.35, and 0.25. Their corresponding
+budgets are 20, 17.5, and 12.5 axioms. Supplied weights are normalized before
+section construction.
+
+Task cost is:
+\[
+E_{task}=0.6d^2+0.8p,
+\]
+where difficulty \(d\) is rated from 1 to 10 and numerical priority \(p\)
+is 9 for high, 5 for normal, and 2 for low.
+
+\begin{tabularx}{\linewidth}{@{}lrrr@{}}
+\toprule
+\textbf{Example task} & \(d\) & \(p\) & \(E_{task}\)\\
+\midrule
+Easy normal-priority review & 2 & 5 & 6.4\\
+Moderate high-priority task & 3 & 9 & 12.6\\
+Difficult high-priority task & 5 & 9 & 22.2\\
+Maximum-difficulty high task & 10 & 9 & 67.2\\
+\bottomrule
+\end{tabularx}
+The examples reveal a practical limit. A difficulty-5 high-priority atomic
+task exceeds every default section budget. A difficulty-10 high-priority
+task exceeds the entire default daily budget. Strict delivery therefore
+requires scope reduction, validated chunking, or another explicit policy.
+
+The current cost function does not use duration. Two tasks with identical
+difficulty and priority receive the same cost even if one takes longer.
+Duration still affects time placement and the separate daily-load metric.
+These are different quantities and should not be combined silently.
+
+Recreational gain is \(E_{gain}=0.25t\) for duration \(t\) in minutes.
+A twenty-minute activity yields five modeled axioms. This is a heuristic
+accounting rule, not evidence of a measured physiological recovery amount.
+
+\clearpage
+% PAGE 63
+\subsection{Urgency, task ranking, and worked example}
+The scoring module maps deadlines to urgency and combines urgency with
+priority, difficulty, and cost:
+\[
+U=\frac{p}{D+1},\qquad
+S=\frac{2p+d+3U}{E_{task}},
+\]
+where \(D\) is nonnegative days remaining. In the inspected enrichment
+function, a missing deadline defaults to 365 days rather than immediate
+maximum urgency.
+
+Consider two illustrative tasks:
+\begin{align*}
+A:&\quad d=3,\ p=9,\ D=2,\ E_A=12.6,\\
+B:&\quad d=2,\ p=5,\ D=6,\ E_B=6.4.
+\end{align*}
+Then:
+\[
+U_A=3,\quad S_A=\frac{18+3+9}{12.6}\approx2.380952,
+\]
+\[
+U_B=\frac{5}{7},\quad
+S_B=\frac{10+2+15/7}{6.4}\approx2.209821.
+\]
+On base score alone, A ranks before B. A higher priority does not always
+win automatically because the denominator penalizes estimated cost.
+
+The generated-subtask scorer adds a sequence bonus:
+\[
+B_{seq}=\max(0,\,0.1(11-q)),
+\]
+where \(q\) is sequence. The scheduler sorts stored scores descending,
+then sequence ascending, then identifier. This differs from the simpler
+base comparator, which uses identifier as its tie-break.
+
+Scores are reproducible only when the reference date and input values are
+fixed. Stored urgency can become stale as deadlines approach unless it is
+recomputed. A sequence bonus also does not prove prerequisite enforcement;
+a graph constraint needs an explicit eligibility check.
+
+\clearpage
+% PAGE 64
+\subsection{Allocation pipeline, constraints, and known exceptions}
+The current scheduler receives pre-scored rows and treats work tasks as
+atomic units. It separates recreational tasks, sorts work, applies
+anti-starvation ordering, builds schedulable units, allocates sections,
+adds recovery activities, assigns time slots, and constructs output metrics.
+The planning document's older description of automatic fragmentation does
+not match this active path.
+
+\topic{Allocation behavior}
+High-priority work prefers morning, normal work afternoon, and low work
+evening. A sequence-one task prefers morning. The allocator first tries
+preferred sections within the deadline window, then searches a broader
+30-day horizon. If ordinary budget checks still fail, a forced-placement
+fallback can insert the task despite overflow.
+
+\topic{Time placement and rebucketing}
+The scheduler uses fifteen-minute slots and consults wake/sleep bounds,
+commitments, exclusions, focus windows, low-energy preferences, and buffers.
+It then rebuckets items according to final start slots and recalculates
+section totals. This means a section-level admission check before time
+placement is not enough to prove the final section budget is valid.
+
+\topic{Diversity and load}
+The constraints module calculates
+\[
+L_{day}=\sum_i d_i t_i,\qquad
+H=-\sum_j p_j\log_2 p_j.
+\]
+Here \(p_j\) is the fraction of work tasks of type \(j\), not their time
+share. One task type gives \(H=0\); two equally represented types give
+\(H=1\). The helper's sufficient-diversity check uses \(H>0.5\).
+
+These metrics are implemented, but their existence does not prove every
+output is repaired to satisfy a threshold. The desired UI warning and strict
+final-schedule validation remain important acceptance checks.
+
+\clearpage
+% PAGE 65
+\subsection{Learning content and document extraction}
+The repository provides several generation modules. Courses are built from
+a skeleton and slide-level content. Stories produce narrative material.
+Cheat sheets provide compact structured explanations. Short bits provide
+small learning blocks, and flashcards support revision. Task-specific routes
+connect these formats to dashboard activities.
+
+\topic{Current generation boundary}
+These modules use the shared \texttt{getGeminiResponse()} helper, directly
+or through actions. The helper accepts a model parameter, performs spacing,
+retries selected failures, and attempts JSON cleanup. The inspected source's
+default model string differs from the planned default in the architecture
+instructions. This report does not assert that the configured model is
+available or optimal; configuration should be reviewed during deployment.
+
+\topic{Document ingestion}
+The RAG engine includes PDF text extraction and image OCR. It extracts topic
+candidates and can fall back to paragraph-derived titles. Task construction
+adds review and practice candidates when needed, deduplicates topics, and
+caps the topic list. It currently emits a zero-based \texttt{sequence}
+field rather than the planned \texttt{order} field.
+
+The module also includes text chunking and cosine-similarity selection.
+Separate RAG utilities can retrieve context from an optional backend.
+These paths should not be described as a single verified vector-memory
+service without deployment evidence.
+
+Extraction quality depends on the source document. Scans, tables, headings,
+and mixed layouts can produce incomplete text. Learner review of candidate
+topics is therefore necessary. Retrieval can improve grounding, but selected
+context and valid JSON still require factual and pedagogical review.
+
+\clearpage
+% PAGE 66
+\subsection{Roadmaps, trends, reports, and feedback}
+The roadmap implementation is more substantial than a stub: it generates
+nodes, persists graph data, links tasks, and recomputes node states. However,
+its current state recomputation uses a mastery threshold of 0.8, whereas
+the architecture contract specifies 0.70. The completion action can assign
+a mastery value of 1. These differences prevent claiming the proposed
+assessment-only progression contract is complete.
+
+\topic{Trend intelligence}
+The active TypeScript engine collects news, Reddit, and Hacker News signals,
+maps them to topics, and calculates a weighted trend score:
+\[
+T=100\bigl(0.4F+0.4G+0.2R\bigr),
+\]
+where normalized frequency, engagement, and recency are represented by
+\(F,G,R\). Direction and momentum heuristics summarize signal changes.
+Actions enrich results with generated insights and use an approximately
+two-hour cache. This measures topical activity, not verified learning ROI.
+
+\topic{Reports and feedback}
+Report actions maintain versioned baselines and daily observations.
+Feedback helpers compute an efficiency ratio:
+\[
+R_s=\frac{\text{actual axioms}}{\text{scheduled axioms}},\qquad
+w'_s=w_s\bigl(1+0.2(R_s-1)\bigr).
+\]
+Weights are clamped in raw form and then normalized. For \(w_s=0.40\)
+and \(R_s=1.25\), the raw result is 0.42. This increases the raw weight;
+comments describing the same condition as a penalty should be reconciled
+with the formula's actual direction.
+
+These modules provide useful state and reporting foundations. Their
+interpretation still requires calibration, consistent thresholds, and a
+clear distinction between measured behavior and estimated cognitive cost.
+
+\clearpage
+% PAGE 67
+\section{Content, Mastery, and Trend Integration}\label{ch:11}
+\subsection{Unified content-session contract}
+A unified session contract would connect content generation to the task,
+mode, budget, and saved result. The architecture notes propose three modes:
+\texttt{storytelling}, \texttt{short\_bits}, and \texttt{one\_shot}. The
+current task content types include different names such as \texttt{ppt},
+\texttt{one-shot}, and \texttt{shortbits}. An explicit mapping is required;
+string similarity is not a reliable integration strategy.
+
+\begin{lstlisting}
+// Proposed shared contract, not a claim of current integration.
+type LearningMode =
+  "storytelling" | "short_bits" | "one_shot";
+interface LearningSession {
+  sessionId: string;
+  taskId: string;
+  mode: LearningMode;
+  content: string;
+  estimatedDuration: number;
+  axiomCost: number;
+  generatedAt: string;
+}
+\end{lstlisting}
+The content request should include task identity and the chosen mode, while
+the server loads trusted difficulty, priority, and budget information. Client
+values can request an operation but should not redefine the task's stored
+cost or ownership.
+
+Prompt-building functions can remain pure by returning strings from supplied
+values. The model adapter performs I/O inside the approved server boundary.
+Persistence remains in actions. This separation preserves testability without
+forcing the scheduler to depend on network availability.
+
+The session record should distinguish estimated duration from actual study
+time. It should also preserve prompt or content version information where
+needed for review. A learner can then revisit the same material and an
+assessment can identify exactly which session it evaluated.
+
+\clearpage
+% PAGE 68
+\subsection{Budget validation and session persistence}
+The hard-budget contract requires computing cost before any model call:
+\[
+E_{session}=0.6d^2+0.8p,\qquad
+E_{session}\le B_{remaining}.
+\]
+The request must be rejected when the inequality fails. The relevant budget
+is the learner's server-side remaining allocation for the scheduled section,
+not an arbitrary number supplied by the browser.
+
+\topic{Proposed validation sequence}
+\begin{enumerate}
+\item Authenticate and load the owned task and scheduled section.
+\item Validate mode, task state, and trusted numerical attributes.
+\item Recompute the session cost with the canonical energy function.
+\item Determine remaining budget under a defined reservation policy.
+\item Reject insufficient budget before generation starts.
+\item Reserve or authorize the session using an idempotent identifier.
+\end{enumerate}
+A concurrent-request policy is necessary. If two tabs both observe ten
+remaining axioms and each starts a six-axiom session, independent reads can
+admit twelve axioms of work. A transaction, reservation record, or equivalent
+atomic rule must prevent that race.
+
+The proposed \texttt{learning\_sessions} table stores session identity,
+task and user linkage, mode, cost, duration, and creation time. The original
+schema sketch does not store markdown content. A complete session-memory
+feature therefore needs an additional content field or a separate content
+store linked by session identifier.
+
+Charging policy must define when budget is consumed and when a failed or
+cancelled generation releases a reservation. Reopening an existing session
+should not automatically charge the same work twice. These are necessary
+contract details, not implementation claims.
+
+\clearpage
+% PAGE 69
+\subsection{Streaming API and provider boundary}
+The proposed content endpoint receives a validated content request, builds
+the prompt, and streams model output to the browser. The architecture notes
+mention both \texttt{/api/content} and \texttt{/api/content/generate}; the
+implementation should choose one canonical route and align clients, tests,
+and documentation with it.
+
+\topic{Proposed provider interface}
+\begin{lstlisting}
+interface LLMRequest {
+  prompt: string;
+  systemPrompt: string;
+  temperature?: number;
+  maxTokens?: number;
+  provider?: "groq" | "gemini" | "ollama";
+}
+// Planned adapter operations:
+// streamLLM(request): Promise<ReadableStream>
+// callLLM(request): Promise<{ content: string }>
+\end{lstlisting}
+This interface describes a planned abstraction. The current application
+uses the shared Google SDK helper and does not establish a completed
+multi-provider streaming service.
+
+If SSE is chosen, the server must frame events consistently rather than
+send arbitrary token strings under an event-stream content type. The client
+needs explicit completion and error handling, cancellation, and a stable
+session identifier. A partial stream should not be mislabeled as a complete
+saved lesson.
+
+Retries after visible output require care. Restarting a request can duplicate
+text or incur another generation charge. The server should bound retries
+and total duration, while the UI preserves useful partial content and gives
+a clear recovery option.
+
+Provider configuration should remain server-only. Model names should be
+explicit deployment configuration, with the requested parameter respected.
+Structured-output capabilities can assist JSON generation, but schema
+validation and subject correctness remain separate obligations.
+\source{Google structured-output documentation, reference E6.}
+
+\clearpage
+% PAGE 70
+\subsection{Assessment design and mastery records}
+The proposed assessment flow evaluates learner evidence after a session and
+returns a score between zero and one, a mastery level, weak areas, and a
+recommended action. A score should be based on responses or demonstrated
+work. Merely receiving an explanation does not supply evidence of mastery.
+
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+\textbf{Score range} & \textbf{Level} & \textbf{Proposed interpretation}\\
+\midrule
+Below 0.40 & Novice & Core ideas need substantial support.\\
+0.40 to below 0.70 & Developing & Partial understanding with important gaps.\\
+0.70 to below 0.90 & Proficient & Meets the proposed progression threshold.\\
+0.90 to 1.00 & Expert & Strong performance on the sampled evidence.\\
+\bottomrule
+\end{tabularx}
+These labels are application categories, not credentials. A high score on
+one short assessment does not prove complete expertise in a discipline.
+
+\topic{Proposed assessment safeguards}
+The server should verify that the session belongs to the task and user,
+reject out-of-range or nonfinite scores, validate action values, and retain
+the evidence or an appropriate reference to it. Identifiers and timestamps
+should come from trusted context rather than uncritically accepting model
+output.
+
+If no learner responses are available, the result should indicate
+insufficient evidence instead of inventing confidence from the generated
+lesson itself. Assessment prompts should use a rubric and reviewable
+criteria. A subject reviewer should audit representative results.
+
+The proposed \texttt{task\_mastery} table links score records to task and
+session identity. Ownership should be enforceable through the session and
+task relationships. The API route performs model evaluation, while an
+authenticated action controls the write path.
+
+\clearpage
+% PAGE 71
+\subsection{Mastery-gated roadmap progression}
+The intended progression rule is simple:
+\[
+\operatorname{unlocked}(v)=
+\bigwedge_{u\in\operatorname{prerequisites}(v)}
+\left(M_u\ge0.70\right).
+\]
+Root nodes have no prerequisites and can be available initially. A dependent
+node unlocks only when every prerequisite meets the threshold under a defined
+mastery aggregation policy.
+
+\begin{center}
+\begin{tikzpicture}[node distance=10mm]
+\node[block] (a) {Foundations: assessed mastery 0.74};
+\node[block,below=of a] (b) {Core topic: unlocked because $0.74\ge0.70$};
+\node[block,below=of b] (c) {Advanced topic: waits for core-topic evidence};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);
+\end{tikzpicture}
+\end{center}
+The example is illustrative. In the inspected code, roadmap state
+recomputation uses 0.8 and completion can assign 1. The migration must
+replace those conflicting paths with one shared threshold and evidence
+policy before the displayed states imply assessed mastery.
+
+Graph validation should reject duplicate identifiers, missing prerequisite
+references, self-loops, and cycles. A sequence value can help order nodes,
+but a sequence bonus in task ranking is not a substitute for checking
+whether a node is eligible.
+
+The design must also specify whether the latest, highest, or aggregated
+assessment controls mastery. These policies behave differently when a
+learner regresses or takes a harder assessment. Any invalidation or relocking
+behavior should be understandable and reviewable.
+
+Mastered tasks should leave ordinary scheduling through valid state
+transitions, not an unvalidated database update that bypasses the lifecycle.
+
+\clearpage
+% PAGE 72
+\subsection{Learning ROI and scheduler recalibration}
+The current trend score summarizes source activity. The proposed learning-ROI
+layer asks a different question: whether studying a topic now has enough
+expected value to influence the plan. Popularity, career relevance,
+prerequisites, learner goals, and study cost should not be conflated.
+
+The architecture proposes topic signals such as relevance, slope, decline
+horizon, source signals, and a priority boost. Scheduler integration would
+extend the base formula:
+\[
+S_{ROI}=\frac{2p+d+3U+b_{ROI}}{E_{task}}.
+\]
+A default boost of zero preserves existing base-score behavior. Any boost
+must be finite and bounded, and must not bypass prerequisite or budget
+constraints.
+
+\topic{Illustrative effect}
+For a task with base numerator 30 and cost 12.6, the base score is about
+2.380952. A boost of 1.5 raises it to \(31.5/12.6=2.5\). A boost of
+\(-1.5\) lowers it to \(28.5/12.6\approx2.261905\). The sign changes
+ranking pressure, not eligibility or available capacity.
+
+The proposed Python \texttt{LearningROIPipeline} would reuse existing source
+extractors rather than rewrite them. Its output would be written through
+an authenticated application action. A future \texttt{topic\_roi} table
+would preserve topic-level signals and computation time.
+
+Stale data, limited source coverage, and uncertainty should be visible.
+A declining discussion count is not proof a skill is obsolete. Mandatory
+syllabus topics should not disappear because a social signal falls. The
+integration should first be evaluated as advisory and then tested against
+explicit recalculation cases before influencing real study priorities.
+
+\clearpage
+% PAGE 73
+\section{Testing and Evaluation}\label{ch:12}
+\subsection{Evidence classification and verification strategy}
+This report is based on source inspection and reproducible arithmetic. It
+does not claim a fresh application build, a live database test, a deployed
+browser run, or a completed learner study. The cases below are a validation
+specification unless explicitly identified as calculations derived from the
+source formulas.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Evidence class} & \textbf{What it can establish}\\
+\midrule
+Source inspection & A module, formula, route, or branch exists in the repository.\\
+Worked calculation & A formula produces the stated value for fixed inputs.\\
+Automated execution & Tested behavior holds for the executed environment and cases.\\
+Browser evaluation & A user-visible flow works under observed conditions.\\
+Learner research & Specified participants show measured behavior or outcomes.\\
+\bottomrule
+\end{tabularx}
+Keeping these classes separate prevents a common reporting error: presenting
+expected output as a passed test. A table with a scenario and expected
+result is not an execution log.
+
+The test strategy should follow the architecture. Pure numerical functions
+receive unit-level boundary checks. Scheduling receives invariant and
+adversarial scenarios. Actions receive authorization and persistence tests.
+Generation receives schema, failure, and subject-quality checks. The
+complete workflow receives browser and pilot evaluation.
+
+A failing case should identify whether the problem is a formula, an
+implementation branch, an ambiguous requirement, or an incorrect test
+assumption. Fixing the contract is sometimes necessary before changing code.
+The following pages make those expectations concrete.
+
+\clearpage
+% PAGE 74
+\subsection{Deterministic mathematical cases}
+The numerical core supports exact examples with fixed inputs. These cases
+are derived expectations for a future automated suite, not a claim that a
+test runner was executed during report preparation.
+
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Function or rule} & \textbf{Input} & \textbf{Expected result}\\
+\midrule
+Axiom cost & $d=3$, $p=9$ & $12.6$.\\
+Recovery gain & $t=20$ minutes & $5$.\\
+Urgency & $p=9$, $D=2$ & $3$.\\
+Default budgets & Weights $0.40,0.35,0.25$ & $20,17.5,12.5$.\\
+Efficiency ratio & Scheduled $10$, actual $12.5$ & $1.25$.\\
+Raw weight update & Weight $0.40$, ratio $1.25$ & $0.42$.\\
+Entropy & Two equally counted types & $1$ bit.\\
+Entropy & One task type only & $0$ bits.\\
+\bottomrule
+\end{tabularx}
+Additional cases should cover zero scheduled axioms, negative deadline
+intervals, missing deadlines, equal scores, empty task arrays, and invalid
+numerical input. Domain validation and pure-function guards should have
+clear ownership so that malformed values cannot reach persistence.
+
+For reproducibility, use a fixed reference date. Repeating a calculation
+on different calendar days changes urgency legitimately. Similarly, trend
+recency currently depends on the clock; a deterministic test should control
+that time input or isolate the function's clock dependency.
+
+Floating-point comparisons should use the rounding policy in the source.
+A tolerance should be explicit rather than selected after a failure.
+These checks are valuable because they protect the mathematical contract
+while other parts of the application evolve.
+
+\clearpage
+% PAGE 75
+\subsection{Scheduler boundary and invariant cases}
+The most important scheduler checks are invariants over final output, not
+only snapshots of one attractive timetable. A task can pass the initial
+budget check and later move into another section during slot placement.
+Validation must inspect the final schedule after every transformation.
+
+\topic{Required scenarios}
+\begin{enumerate}
+\item A task costs less than, exactly equal to, and more than the remaining
+section budget.
+\item An atomic task exceeds every default section budget.
+\item A task has a deadline today, is overdue, or has no deadline.
+\item Fixed commitments and exclusions remove all available time.
+\item A long task crosses a section boundary or the sleep boundary.
+\item Equal-score tasks require sequence and identifier tie-breaks.
+\item Repeated runs use identical task, profile, weight, and date inputs.
+\end{enumerate}
+\topic{Desired invariants}
+No task should be duplicated accidentally; each included identifier should
+exist in the owned task set; final placement should respect declared time
+constraints; and strict-mode section remaining budgets should be nonnegative.
+Unplaceable work should remain visible with a reason.
+
+The current forced-placement fallback is an expected counterexample to the
+strict budget invariant. A regression test should expose it before the
+behavior is changed, then verify the intended replacement. The broader
+30-day fallback also needs explicit policy about placement after deadlines.
+
+Diversity should be tested separately from feasibility. If every available
+task has the same type, the system should explain low diversity rather than
+invent irrelevant work. The warning threshold and equality case at 0.5
+must be defined consistently across helpers and UI.
+
+\clearpage
+% PAGE 76
+\subsection{Authorization, persistence, and generation cases}
+Integration tests should use at least two users with separate records.
+An authenticated request for another user's task must fail without changing
+state or revealing private content. Missing, expired, and malformed sessions
+should be tested directly at the server operation boundary.
+
+\topic{Persistence scenarios}
+\begin{itemize}
+\item Add, edit, delete, and reschedule an owned task.
+\item Reject a transition disallowed by the state machine.
+\item Recover when roadmap creation succeeds but persistence fails.
+\item Prevent duplicate sessions from repeated submissions.
+\item Preserve consistency when two updates race.
+\item Verify that a schema migration works on an existing database.
+\end{itemize}
+\topic{Generation scenarios}
+Test invalid JSON, missing fields, out-of-range numbers, a provider timeout,
+quota rejection, partial output, cancellation, and a retry after visible
+streaming has begun. A structured response should still be checked against
+the domain schema.
+
+The mastery endpoint should reject a session-task mismatch and distinguish
+insufficient learner evidence from a low score. Graph validation should
+include cycles, duplicate identifiers, and unknown prerequisites. The
+boundary values 0.69, 0.70, and 0.71 are necessary for the intended threshold;
+the current 0.8 implementation should be treated as a discrepancy to resolve.
+
+Generated material also needs subject review. Automated structural tests
+cannot establish that an explanation is correct or that a question's answer
+key is sound. A pilot should use reviewed examples and retain a correction
+record for any discovered errors.
+
+\clearpage
+% PAGE 77
+\subsection{Usability and learning-outcome metrics}
+A learner evaluation should measure the intended benefit at the appropriate
+level. Usability concerns whether the workflow can be completed. Learning
+outcomes concern understanding and retention. Commercial metrics concern
+recurring use and cost. These should not be merged into one success score.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Metric} & \textbf{Definition to set before collection}\\
+\midrule
+Core-flow completion & Share completing the specified task sequence without assistance.\\
+Correction burden & Number and time cost of changes needed for a usable plan.\\
+Plan adherence & Completed eligible activities divided by planned eligible activities.\\
+Generation reliability & Usable completed results divided by attempted requests.\\
+Delayed recall & Performance on a comparable assessment after a defined delay.\\
+Perceived control & Learner rating using a stated question and response scale.\\
+\bottomrule
+\end{tabularx}
+Each metric needs a denominator and exclusions. For adherence, a task
+removed because the syllabus changed should not be handled silently.
+For reliability, repeated requests caused by one failure should be linked
+rather than counted as independent satisfied users.
+
+Learning outcomes require an assessment design that does not simply repeat
+the generated wording. Delayed assessment is especially useful because
+immediate familiarity can be mistaken for retained understanding. A
+comparison group or suitable counterbalanced design is needed for causal
+claims.
+
+Results should include uncertainty and participant context. A small,
+supported cohort may demonstrate feasibility while leaving broad
+effectiveness unresolved. That is a valid and useful finding.
+
+\clearpage
+% PAGE 78
+\subsection{Release criteria and result-reporting template}
+A release decision should combine technical checks, content review, and
+operating readiness. The criteria below are proposed gates, not completed
+certifications or observed results.
+
+\topic{Proposed minimum gates}
+\begin{enumerate}
+\item The production build and required static checks complete in the target
+environment.
+\item Unauthorized cross-user operations fail in direct server tests.
+\item Strict-budget mode has no known allocation bypass.
+\item Mastery gates use one threshold and independently recorded evidence.
+\item Provider failure preserves saved work and ends within a bounded time.
+\item Reviewed pilot material has no unresolved critical factual error.
+\item Known limitations and support procedures are visible to participants.
+\end{enumerate}
+\topic{Execution record template}
+For each executed case, record an identifier, version or commit, environment,
+input fixture, expected result, actual result, status, and evidence location.
+If a case is not run, mark it \emph{not executed}; do not place it in the
+passed column because the code looks plausible.
+
+A pilot result should similarly state cohort size, recruitment, time window,
+measurement definitions, missing data, and limitations. Negative outcomes
+should lead to an explicit decision: fix, narrow scope, collect more evidence,
+or stop the proposed rollout.
+
+This evaluation design makes the report reviewable without pretending that
+every desired check has already happened. The current evidence establishes
+a substantial implementation and specific gaps. Future execution records
+can then demonstrate which gaps have actually been closed.
+
+\clearpage
+% PAGE 79
+\section{Challenges, Innovation, and Future Work}\label{ch:13}
+\subsection{Design tradeoffs and the integration challenge}
+The project's main challenge is not generating another explanation. It is
+maintaining consistent meaning across tasks, schedules, content, progress,
+and feedback. Each module can appear useful independently while the complete
+workflow still fails at a handoff.
+
+\topic{Three recurring tradeoffs}
+\begin{enumerate}
+\item \textbf{Automation versus control.} Automatic plans reduce decisions,
+but learners need to correct estimates and changing commitments.
+\item \textbf{Rich generation versus reliability.} More content formats add
+choice, but also more schemas, prompts, failure paths, and review work.
+\item \textbf{Strict constraints versus visible work.} Forced placement keeps
+a task visible, but violates the meaning of a hard budget.
+\end{enumerate}
+The third tradeoff should be resolved explicitly. Visibility and admission
+are different responsibilities. A task can remain visible in an unscheduled
+pool with a reason without being admitted to a section that cannot support
+it. This preserves learner awareness and mathematical consistency.
+
+Similarly, a learner can mark a lesson as viewed without the system claiming
+mastery. Separating those states supports honest progress reporting while
+still allowing a useful completion workflow.
+
+The innovative opportunity is the connection of these decisions through
+clear contracts. An LLM can propose content, but deterministic logic should
+control eligibility, cost, and state. The UI should communicate the result
+in ordinary language. This combination is more valuable than hiding every
+tradeoff behind a generic claim of personalization.
+
+The next phase should therefore prioritize contract closure and measurable
+workflow quality. New visual effects or generation formats should follow
+once the underlying plan and progress records are dependable.
+
+\clearpage
+% PAGE 80
+\subsection{Mathematical limitations and calibration needs}
+The axiom formula is transparent but heuristic. Difficulty is subjective,
+priority represents importance rather than intrinsic effort, and duration
+is absent from the primary cost function. A learner may complete a short
+hard task more easily than a long moderate task even when the formula ranks
+their costs differently.
+
+\topic{Important limitations}
+\begin{itemize}
+\item Quadratic difficulty creates costs larger than default section budgets.
+\item Priority increases both ranking numerator and estimated task cost.
+\item Default weights assume a general daily pattern rather than an
+individually validated rhythm.
+\item Recovery gain treats minutes as linearly restorative.
+\item Task-count entropy does not measure diversity of study time or concepts.
+\end{itemize}
+These properties do not make the model useless. They make its assumptions
+visible and testable. A transparent baseline can be compared with simpler
+rules, such as duration-only planning, before introducing a more complex
+adaptive model.
+
+Calibration should use historical observations with clear definitions.
+``Actual axioms'' cannot be treated as an independently measured quantity
+if it is merely recomputed from the same task inputs. Otherwise the feedback
+loop risks learning its own assumptions rather than learner behavior.
+
+The default daily budget of 50 should remain unchanged without a full
+scheduler audit, as required by the project instructions. Any revision must
+consider scoring, section admission, recovery, reporting, and historical
+comparability together.
+
+The goal of calibration is improved prediction of feasible work, not an
+appearance of scientific precision. The product should retain understandable
+explanations even if future estimates become more individualized.
+
+\clearpage
+% PAGE 81
+\subsection{Integration debt and reconciliation priorities}
+The repository and architecture instructions reflect different development
+moments. Some planned modules now exist in another form, while some stated
+contracts are not consistently enforced. Reconciliation is necessary before
+new contributors can rely on the documentation as a single source of truth.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Mismatch} & \textbf{Required reconciliation}\\
+\midrule
+\texttt{order} versus \texttt{sequence} & Choose a canonical field and map historical data.\\
+0.70 versus 0.8 mastery threshold & Use one constant and migrate display and unlock rules.\\
+API-only LLM target versus helper calls & Introduce a consistent server generation boundary.\\
+Chunking plan versus atomic scheduler & Define an explicit fragmentation and cost policy.\\
+Schema bootstrap variants & Create versioned migrations for existing databases.\\
+Budget contract versus forced fallback & Preserve unscheduled visibility without unsafe admission.\\
+\bottomrule
+\end{tabularx}
+A reconciliation task should end with code, tests, and documentation agreeing.
+Changing only a comment leaves behavior untouched. Changing only a type
+can leave persisted rows and clients incompatible.
+
+The team should also unify route naming and error shapes. The content and
+assessment designs mention more than one endpoint form. A single documented
+contract reduces accidental duplicate implementations and makes browser
+integration easier to verify.
+
+This work is ordinary engineering debt reduction, but it directly affects
+learning claims. A mastery graph with two thresholds cannot give a stable
+interpretation of progress. A budget that is checked only on some paths
+cannot be described as hard. Closing these gaps strengthens both the
+implementation and the report's credibility.
+
+\clearpage
+% PAGE 82
+\subsection{Phased implementation roadmap}
+The project instructions define a sequential roadmap. The phases below
+preserve its priorities while incorporating the discrepancies identified
+by source inspection. They are planned work, not a completion timeline.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Phase} & \textbf{Primary deliverable and acceptance focus}\\
+\midrule
+1: Content sessions & Canonical request and session types, provider boundary, budget check, streaming view, and saved content.\\
+2: Assessment & Evidence-based scoring, mastery records, one unlock threshold, and valid scheduler state changes.\\
+3: Voice and avatar & Optional presentation layer with equivalent text and nonvoice controls.\\
+4: Roadmap & Validated prerequisites, explicit eligibility, consistent task linkage, and graph states.\\
+5: Learning ROI & Timestamped topic signals, bounded score boost, and advisory evaluation before automatic use.\\
+6: Adaptation & Historical calibration, mastery-aware efficiency, and validated chunk sizing.\\
+\bottomrule
+\end{tabularx}
+Before implementing new phases, the team should remove the budget bypass
+and resolve state-write validation. These are prerequisite reliability
+repairs even though related modules already exist.
+
+Each phase should have a small demonstration fixture and an adversarial
+case. For example, a content session should succeed within budget and fail
+before generation when it exceeds the available amount. An assessment
+should unlock a successor at the threshold and refuse to invent mastery
+when no learner evidence exists.
+
+A phase is complete when its contract holds across the full workflow,
+including persistence and recovery. The presence of a new file or route
+is an implementation milestone, but not sufficient acceptance evidence.
+
+\clearpage
+% PAGE 83
+\subsection{Adaptive optimization and future research}
+The long-term adaptive model can use observed behavior to improve duration,
+section preferences, and task scope. This should happen after the basic
+records and outcome definitions are dependable. Otherwise adaptation can
+amplify inconsistent data.
+
+\topic{Candidate research directions}
+\begin{enumerate}
+\item Compare predicted and actual study duration by task type and subject.
+\item Estimate which section preferences are stable across several weeks.
+\item Use assessed performance to distinguish efficient study from incomplete
+study that merely finished quickly.
+\item Adapt chunk size when repeated sessions overrun or are abandoned.
+\item Model uncertainty so that weak evidence produces cautious suggestions.
+\end{enumerate}
+The current chunk helper uses a bounded size derived from total duration:
+\[
+c=\min\!\left(90,\max\!\left(30,
+\operatorname{round}\!\left(\frac{t}{\lceil t/60\rceil}\right)\right)\right).
+\]
+However, the active scheduler does not automatically apply that helper.
+Integration needs tests for total duration, remainder handling, parent-task
+state, and cost conservation across chunks.
+
+Bayesian knowledge tracing is a possible future mastery model, but adding
+its name to the design does not establish calibrated predictions. It would
+need response histories, a defensible observation model, and evaluation
+against simpler alternatives.
+
+Passive energy detection is another future idea in the instructions.
+Typing or camera signals introduce privacy and validity questions and are
+not required for the current product. The initial system can remain useful
+with explicit learner input and transparent correction controls.
+
+\clearpage
+% PAGE 84
+\subsection{Maintainability, sustainability, and project handoff}
+A maintainable project needs clear ownership of types, schema evolution,
+prompts, and release criteria. The active application should remain under
+\texttt{client/}; the scrapped \texttt{mappa/} runtime should not become a
+hidden dependency of future features.
+
+\topic{Recommended handoff artifacts}
+\begin{itemize}
+\item A reconciled architecture document with current and proposed behavior.
+\item Versioned schema migrations and a nonsecret environment example.
+\item Fixed task and profile fixtures for reproducible scheduling examples.
+\item Reviewed content samples and assessment rubrics for pilot subjects.
+\item An execution log for required checks and unresolved limitations.
+\item A short operating guide for outages, corrections, and user support.
+\end{itemize}
+Sustainability also includes computational and human cost. Reusing saved
+content can reduce repeated generation. Bounded prompts and context retrieval
+can avoid unnecessary requests. These practices are sensible operating
+improvements, but this report does not claim a measured environmental
+benefit.
+
+The two named contributors are Harshal Kamble and Darsh Shah. No individual
+module ownership is assigned in this report because a verified contribution
+record was not supplied. A future contribution statement should use commit
+history and team agreement rather than invented role allocations.
+
+The most valuable future version will be the one that learners can trust
+and maintainers can explain. Clear limits, recoverable failures, and
+traceable progress are therefore central product features. They provide a
+stronger foundation for expansion than an ever-growing list of unvalidated
+AI capabilities.
+
+\clearpage
+% PAGE 85
+\section{Conclusion, References, and Appendices}\label{ch:14}
+\subsection{Conclusion and project contribution}
+Axiom, presented in the application as Axiom, brings learning planning
+and task-linked content into a common web environment. The repository
+contains a deterministic scheduler, explicit energy formulas, task
+persistence, profile constraints, roadmap management, reports, trend
+intelligence, and multiple learning formats. This is a substantial software
+foundation for investigating a more coordinated study workflow.
+
+The report's central finding is that integration quality determines whether
+the strongest product claims hold. A budget formula alone does not ensure
+that final schedules respect it. A roadmap graph alone does not establish
+assessed mastery. A trend score alone does not demonstrate learning ROI.
+The inspected implementation contains specific exceptions and threshold
+differences that must be resolved before those guarantees are claimed.
+
+\topic{What has been established}
+The architecture and source provide a traceable implementation inventory.
+The mathematical model can be explained through reproducible examples.
+The business case can be expressed with explicit assumptions, and the
+customer-research and evaluation plans identify the evidence still needed.
+
+\topic{What remains unresolved}
+Learning benefit, customer retention, willingness to pay, production
+reliability, and complete contract enforcement remain unverified. They
+require execution evidence and consented research rather than additional
+promotional language.
+
+The practical next step is a narrow reliability phase followed by a
+reviewable pilot. Strict budget checks, validated state changes, saved
+sessions, and evidence-based mastery should precede broader automation.
+If those foundations hold, the project can evaluate whether its integrated
+workflow reduces coordination effort and supports better study decisions.
+That conditional conclusion accurately reflects both the work already
+present and the work still required.
+
+\clearpage
+% PAGE 86
+\subsection{Appendix A: implementation-status register}
+This register summarizes the report's interpretation of the inspected
+repository. ``Present'' refers to source code, not a production certification.
+
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{Area} & \textbf{Current evidence} & \textbf{Important qualification}\\
+\midrule
+Task management & Actions, models, and UI exist. & Validation is not uniform across writes.\\
+Scheduler & Atomic allocation and profile-aware placement exist. & Forced budget overflow remains possible.\\
+Energy model & Explicit cost, gain, and weight formulas. & Heuristic values are not physiological measures.\\
+Content & Course, story, cheat sheet, short-bit, and card generators. & Unified budgeted session flow is incomplete.\\
+Roadmap & Generation, persistence, and node recomputation. & Current 0.8 rule differs from planned 0.70.\\
+Mastery & Node values and completion-based updates. & Independent assessment flow is proposed.\\
+Trends & Source aggregation, scores, insights, and caching. & Learning-ROI scheduler boost is proposed.\\
+Reports & Baselines and daily observations. & Outcome validity requires calibration.\\
+RAG & Extraction, chunking, similarity, and backend utilities. & Full deployment and grounding quality unverified.\\
+Voice / avatar & Related components and actions exist. & Accessibility and session integration unverified.\\
+\bottomrule
+\end{tabularx}
+The register should be updated after implementation changes. A future
+version can add execution evidence and release identifiers, but it should
+continue distinguishing code presence from tested behavior and measured
+learner outcomes.
+
+\clearpage
+% PAGE 87
+\subsection{Appendix B: repository reference index}
+The following local sources were used to check project-specific claims.
+Paths are relative to the active \texttt{client/} directory unless otherwise
+specified. They are implementation references rather than external research
+publications.
+
+\begin{description}[leftmargin=0pt,labelwidth=0pt,itemindent=0pt]
+\item[R1.] Repository-root \texttt{AGENTS.md}: vision, architectural contracts,
+phases, and default formulas. Some instructions describe intended behavior
+that differs from the current source.
+\item[R2.] \path{package.json}: declared framework, library, and development
+script versions.
+\item[R3.] \path{src/lib/types.ts}: task attributes, states, energy labels,
+schedule structures, and roadmap contracts.
+\item[R4.] \path{src/lib/energyModel.ts} and \path{src/lib/scoring.ts}: axiom
+cost, recovery, weights, urgency, base score, and subtask sequence bonus.
+\item[R5.] \path{src/lib/schedule.ts}, \path{constraints.ts}, and
+\path{chunking.ts} under \path{src/lib/}: active atomic scheduling, diversity,
+load, allocation fallbacks, and separate fragmentation utilities.
+\item[R6.] \path{src/lib/feedback.ts}: efficiency and state-machine helpers.
+\item[R7.] \path{src/app/actions/tasks.ts} and \path{auth.ts} in the same
+actions directory: schema bootstrap, task operations, schedules, and login.
+\item[R8.] \path{src/lib/gemini.ts} and content-agent modules: current model
+access and generation structure.
+\item[R9.] \path{src/lib/roadmap-agent.ts} and
+\path{src/app/actions/roadmap.ts}: graph generation, persistence, completion,
+and current mastery thresholds.
+\item[R10.] \path{src/lib/rag-engine.ts}, \path{src/lib/trend-engine/},
+\path{src/app/actions/trends.ts}, and \path{src/app/actions/report.ts}:
+document extraction, trends, cache, baselines, and observations.
+\end{description}
+The supplied Khushbu report informed the fourteen-chapter business-and-system
+organization. Its author identities, institutional certification, business
+figures, and unrelated implementation claims were not transferred to this
+project.
+
+\clearpage
+% PAGE 88
+\subsection{Appendix C: external references}
+The references below are primary documentation or official product pages.
+They support technology descriptions and category comparisons. They do not
+validate Axiom's implementation, market demand, or learning outcomes.
+Links were consulted for this report dated \ReportDate.
+
+\begin{description}[leftmargin=0pt,labelwidth=0pt,itemindent=0pt]
+\item[E1.] Next.js. \emph{App Router documentation.}
+\url{https://nextjs.org/docs/app}. Runtime and application-structure background.
+\item[E2.] React. \emph{Quick Start.}
+\url{https://react.dev/learn}. Component-based interface background.
+\item[E3.] Microsoft. \emph{TypeScript Documentation.}
+\url{https://www.typescriptlang.org/docs/}. Type-system and language background.
+\item[E4.] PostgreSQL Global Development Group. \emph{JSON Types.}
+\url{https://www.postgresql.org/docs/current/datatype-json.html}.
+JSON and JSONB storage concepts.
+\item[E5.] Google. \emph{Gemini API documentation.}
+\url{https://ai.google.dev/gemini-api/docs}. Model-service integration background.
+\item[E6.] Google. \emph{Structured Outputs.}
+\url{https://ai.google.dev/gemini-api/docs/structured-output}.
+Schema-constrained response generation.
+\item[E7.] Anki. \emph{Official product overview.}
+\url{https://apps.ankiweb.net/}. Flashcard and revision category comparison.
+\item[E8.] Notion. \emph{Official product overview.}
+\url{https://www.notion.com/product}. Workspace category comparison.
+\item[E9.] Coursera. \emph{Official platform overview.}
+\url{https://www.coursera.org/}. Structured-course category comparison.
+\end{description}
+Product pages can change over time. No competitor-price claim is derived
+from these pages. The financial amounts in Chapter 6 are hypothetical
+internal planning assumptions. Repository package versions describe this
+project and should not be read as statements about the latest upstream
+releases.
+
+\clearpage
+% PAGE 89
+\subsection{Appendix D: reproducibility and example fixtures}
+A reproducible technical review should fix the task inputs, reference date,
+profile, weights, and algorithm version. The fixture below is illustrative
+and contains no real learner data.
+
+\begin{lstlisting}
+Reference date: 2026-10-26
+Section weights: morning .40, afternoon .35, evening .25
+Daily budget: 50 axioms
+Task A: difficulty 3, priority high, duration 45 minutes
+        deadline 2026-10-28, sequence 1
+Task B: difficulty 2, priority normal, duration 30 minutes
+        deadline 2026-11-01, sequence 2
+Task C: difficulty 5, priority high, duration 60 minutes
+        deadline 2026-10-27, sequence 3
+\end{lstlisting}
+For the base formulas, A costs 12.6 axioms and B costs 6.4. C costs 22.2,
+which exceeds every default section budget. C is therefore a useful
+adversarial case for strict allocation. The current forced-placement path
+may admit it; the intended strict policy should instead preserve an explicit
+unplaced result or require a validated scope change.
+
+The chapter-10 ranking example uses base scores. Generated subtasks can
+receive additional sequence bonuses, so an execution record must state
+which scoring path was used. Tests should not compare results from the two
+paths without accounting for that difference.
+
+\topic{Reproducing the report layout}
+This document is one self-contained LaTeX file. On Overleaf, use a blank
+project, replace \texttt{main.tex} with this source, select pdfLaTeX, and
+compile. Run again if page references are unresolved. No external images,
+custom fonts, bibliography database, or shell escape are required.
+
+The layout specifies ninety pages through explicit section breaks. Editing
+font size, margins, spacing, or content length can change pagination. This
+source is provided for the user's rendering and review; no final compiled
+PDF is supplied with this deliverable.
+
+\clearpage
+% PAGE 90
+\subsection{Appendix E: project review and viva guide}
+\topic{What problem does Axiom address?}
+It connects learning goals, feasible task planning, and task-linked material
+so the learner spends less effort coordinating separate tools.
+
+\topic{Why use deterministic scheduling?}
+Explicit formulas and constraints are reproducible and inspectable. A
+language model can help create content without controlling whether a task
+is eligible or affordable within a planning section.
+
+\topic{What is an axiom?}
+It is an abstract estimated planning unit. The default model uses a daily
+budget of 50 and a cost of \(0.6d^2+0.8p\). It is not a medical or
+physiological measurement.
+
+\topic{What is the most important current limitation?}
+The strongest contracts are not enforced everywhere. Forced budget placement,
+direct state writes, completion-based mastery, and threshold differences
+need reconciliation before strict guarantees are claimed.
+
+\topic{How is a roadmap different from a task list?}
+A roadmap represents prerequisite relationships. A reliable unlock policy
+must inspect all prerequisites and use valid evidence, not only a task's
+position or completion click.
+
+\topic{What evidence supports the business case?}
+The report provides an explicit hypothetical model and a pilot plan.
+It does not claim paying customers, completed survey findings, or verified
+learning gains.
+
+\topic{What should be built next?}
+First close the budget and state-validation gaps. Then unify saved learning
+sessions, assessment evidence, and one mastery threshold. Evaluate the full
+workflow with a narrow pilot before expanding automation.
+
+\topic{Who is submitting this report?}
+Harshal Kamble, registration number 231080035, and Darsh Shah, registration
+number 231080062.
+
+\end{document}

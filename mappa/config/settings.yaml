@@ -1,0 +1,42 @@
+# Mappa settings
+ai:
+  backend: "gemini"               # "gemini" | "groq" | "ollama"
+  model: "gemma-4-31b-it"
+  api_key_env: "GEMINI_API_KEY"
+  groq_model: "llama-3.3-70b-versatile"
+  groq_api_key_env: "GROQ_API_KEY"
+  groq_base_url: "https://api.groq.com/openai/v1"
+  groq_timeout_seconds: 120
+  groq_max_retries: 1
+  ollama_host: "http://localhost:11434"
+  ollama_model: "llama3"
+  ollama_timeout_seconds: 180
+  ollama_max_retries: 1
+  max_tokens: 1024
+  temperature: 0.3
+
+health:
+  poll_interval_seconds: 5
+  cpu_warn_threshold: 70
+  cpu_crit_threshold: 90
+  mem_warn_threshold: 75
+  mem_crit_threshold: 90
+  disk_warn_threshold: 80
+
+intrusion:
+  log_files:
+    - "/var/log/auth.log"
+    - "/var/log/syslog"
+  max_failed_logins: 3
+  watch_interval_seconds: 2
+
+kernel:
+  max_active_nodes: 200
+  stale_age_seconds: 600
+  token_warn_threshold: 500
+  token_crit_threshold: 800
+
+ui:
+  splash_duration_seconds: 3.0
+  alert_auto_dismiss_seconds: 8
+  history_max_turns: 50

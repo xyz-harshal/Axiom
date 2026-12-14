@@ -1,0 +1,890 @@
+% AXIOM -- Group Project Report
+% Self-contained LaTeX source; no external images, bibliography, or shell escape.
+% Standard packages only. Designed as 15 A4 pages, including the cover.
+% Edit the four metadata commands below before submission.
+% Source reviewed against this repository; PDF compilation was not performed.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=21mm,bottom=22mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\newcommand{\TeamName}{Project Group}
+\newcommand{\Institution}{Institution / Department}
+\newcommand{\CourseName}{Course / Project Submission}
+\newcommand{\SubmissionDate}{\today}
+
+\definecolor{Ink}{HTML}{142B43}
+\definecolor{Teal}{HTML}{007F82}
+\definecolor{Gold}{HTML}{C08A32}
+\definecolor{Muted}{HTML}{536779}
+\definecolor{Pale}{HTML}{EDF5F7}
+\definecolor{Line}{HTML}{CEDCE3}
+\definecolor{Warm}{HTML}{FBF4E8}
+\hypersetup{colorlinks=true,linkcolor=Teal,urlcolor=Teal,
+  pdftitle={Axiom: Cognitive-Aware Learning and Task Scheduling},
+  pdfauthor={Project Group},pdfsubject={Architecture and Technical Project Report}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Ink}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{Teal}}{}{0em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\captionsetup{font=small,labelfont={bf,color=Teal},skip=6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{Ink}AXIOM}
+\fancyhead[R]{\sffamily\small\color{Muted}Architecture \& Technical Report}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted}\TeamName}
+\fancyfoot[R]{\sffamily\footnotesize\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\callout}[2]{\par\smallskip\noindent
+  \begingroup\setlength{\fboxsep}{9pt}\colorbox{Pale}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \sffamily\small\textbf{\color{Teal}#1}\par\smallskip
+  \normalfont\small #2}}\endgroup\par\smallskip}
+\newcommand{\evidence}[1]{\par\smallskip{\footnotesize\color{Muted}\textbf{Repository evidence:} #1\par}}
+\newcommand{\file}[1]{\path{#1}}
+\newcommand{\reportpage}[1]{\clearpage\section{#1}}
+\tikzset{
+  box/.style={draw=Line,fill=Pale,rounded corners=3pt,align=center,
+    text=Ink,font=\sffamily\small,inner sep=8pt,minimum height=1cm},
+  darkbox/.style={box,fill=Ink,draw=Ink,text=white},
+  goldbox/.style={box,fill=Warm,draw=Gold},
+  arr/.style={-{Latex[length=2.2mm]},thick,draw=Teal},
+  softarr/.style={arr,dashed},
+  labeltext/.style={font=\sffamily\scriptsize,text=Muted,align=center}
+}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{Pale},
+  frame=single,rulecolor=\color{Line},breaklines=true,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=8pt,belowskip=8pt}
+
+\begin{document}
+
+% =========================== PAGE 1 ===========================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Ink] (current page.north west) rectangle
+    ($(current page.north east)+(0,-10.5cm)$);
+  \fill[Teal] ($(current page.north west)+(0,-10.5cm)$) rectangle
+    ($(current page.north east)+(0,-10.7cm)$);
+  \foreach \x/\y in {12/-2,15/-3,13/-5,17/-6,15/-8}{
+    \fill[white,opacity=.13] ($(current page.north west)+(\x cm,\y cm)$) circle (5pt);
+  }
+  \draw[white,opacity=.16,line width=1pt]
+    ($(current page.north west)+(12cm,-2cm)$) --
+    ($(current page.north west)+(15cm,-3cm)$) --
+    ($(current page.north west)+(13cm,-5cm)$) --
+    ($(current page.north west)+(17cm,-6cm)$) --
+    ($(current page.north west)+(15cm,-8cm)$);
+\end{tikzpicture}
+\vspace*{9mm}
+{\sffamily\color{white}\small GROUP PROJECT REPORT\par}
+\vspace{13mm}
+{\sffamily\bfseries\color{white}\fontsize{48}{52}\selectfont AXIOM\par}
+\vspace{5mm}
+{\sffamily\color{white}\LARGE Cognitive-Aware Learning\par
+\vspace{2mm}and Task Scheduling\par}
+\vspace{7mm}
+{\sffamily\color{white!80}\large System architecture, algorithms, tools,\par
+and implementation details\par}
+\vspace{33mm}
+{\sffamily\Large\bfseries\color{Ink}\TeamName\par}
+{\sffamily\color{Muted}\Institution\par\CourseName\par}
+\vspace{8mm}
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\toprule
+\textbf{Group member} & \textbf{Roll / registration number} \\
+\midrule
+Member 1 & Registration number \\
+Member 2 & Registration number \\
+Member 3 & Registration number \\
+Member 4 & Registration number \\
+\bottomrule
+\end{tabularx}
+\vfill
+{\sffamily\small\color{Muted}\SubmissionDate\hfill Repository: HackX-Mappa / client\par}
+\end{titlepage}
+\setcounter{page}{2}
+
+% =========================== PAGE 2 ===========================
+\section*{Abstract}
+Axiom brings task planning and learning support into a single web application.
+Our project combines a deterministic scheduling engine with profile-based
+constraints, persistent task management, and AI-assisted learning content.
+Users can describe a learning goal, obtain a roadmap, create scored tasks,
+review a schedule, and study through courses, stories, cheat sheets,
+short learning units, and flashcards. A trend subsystem supplies additional
+topic-discovery signals from technology news and discussion platforms.
+
+The implementation uses Next.js 16.2.2, React 19.2.4, TypeScript, PostgreSQL,
+and the Google Gen AI SDK. The scheduling model distributes a daily budget
+of 50 abstract energy units, called \emph{axioms}, across three day sections.
+Task ranking uses priority, difficulty, deadline urgency, and estimated cost.
+AI generation supplies learning structure and material; mathematical functions
+perform the main scheduling calculations.
+
+This report explains the inspected application, its data flow, algorithms,
+libraries, and operational dependencies. It also distinguishes implemented
+behavior from supporting utilities and future improvements. The repository
+supports an integrated prototype; it does not provide evidence of measured
+learning gains, clinical cognitive accuracy, or production-scale reliability.
+
+\callout{Report scope}{The primary evidence is the source code in
+\file{client/src}, the public worker assets, and \file{package.json}.
+External retrieval services are described only through their client interfaces.
+Group-member details on the cover are editable placeholders.}
+
+\vspace{3mm}
+{\sffamily\large\bfseries\color{Ink}Contents\par}
+\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\textbf{Section} & \textbf{Page} \\
+\midrule
+1. Problem, objectives, and user journey & 3 \\
+2. System architecture & 4 \\
+3. Technology stack and development tools & 5 \\
+4. Data model and authentication & 6 \\
+5. Mathematical scheduling model & 7 \\
+6. Scheduling pipeline and constraints & 8 \\
+7. Task lifecycle, feedback, and reports & 9 \\
+8. AI orchestration and learning roadmaps & 10 \\
+9. Learning-content generation and presentation & 11 \\
+10. Document processing and retrieval & 12 \\
+11. Trend intelligence and interaction modules & 13 \\
+12. Operation, verification, and limitations & 14 \\
+13. Conclusion, group work, and source index & 15 \\
+\bottomrule
+\end{tabularx}
+
+% =========================== PAGE 3 ===========================
+\reportpage{Problem, objectives, and user journey}
+\subsection{Problem addressed}
+A calendar can record a task's duration without considering how demanding
+the task is, when the user prefers focused work, or what learning should
+precede it. A learner must also move between planning, study material,
+revision, and progress tracking. Axiom addresses this fragmentation by
+connecting these activities through a shared task and profile model.
+
+Our design represents cognitive demand with explicit heuristics. These
+quantities are planning aids: a difficulty rating and an axiom cost are
+application-level estimates rather than physiological measurements.
+
+\subsection{Functional objectives}
+\begin{itemize}
+  \item Capture wake/sleep times, focus windows, recurring commitments,
+    exclusions, and session preferences through onboarding and profile editing.
+  \item Support both manually entered tasks and tasks derived from a generated
+    learning roadmap, with priority, duration, subject, and deadline information.
+  \item Produce repeatable schedules with section budgets and reasoning logs,
+    while providing timeline and matrix views for user inspection.
+  \item Make multiple study formats available from the same learning context.
+  \item Store progress and observations, and expose technology trends as a
+    starting point for new learning goals.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+  \node[darkbox,text width=12.8cm] (a) {1. Register and calibrate a profile};
+  \node[box,text width=12.8cm,below=of a] (b) {2. Enter a task or describe a learning goal};
+  \node[box,text width=12.8cm,below=of b] (c) {3. Review generated tasks and the deterministic schedule};
+  \node[box,text width=12.8cm,below=of c] (d) {4. Study, revise, and update task progress};
+  \node[goldbox,text width=12.8cm,below=of d] (e) {5. Review reports and adjust the next plan};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}
+\captionof{figure}{The main user journey across planning and learning.}
+\end{center}
+
+\subsection{Application surfaces}
+The landing page is at \file{/}; account entry uses \file{/login} and
+\file{/onboarding}. Main working pages sit under \file{/dashboard}, including
+tasks, roadmaps, reports, profile settings, feedback, and trends. Task-specific
+learning pages use a \file{[taskId]} route segment. Separate demo routes and
+experimental components are also present; their existence does not establish
+that every feature is mounted in the main dashboard.
+
+\evidence{\file{src/app/}; \file{src/components/OnboardingFlow.tsx};
+\file{src/components/TasksView.tsx}; \file{src/lib/types.ts}.}
+
+% =========================== PAGE 4 ===========================
+\reportpage{System architecture}
+Axiom is organized as a full-stack Next.js application. Despite the directory
+name \file{client}, it contains both browser components and server-side
+database and AI orchestration. An independently deployed retrieval backend
+is an optional integration, not a backend implementation contained in this
+application directory.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[darkbox,text width=14cm] (ui) at (0,0)
+    {Browser interface: onboarding, dashboard, tasks, roadmap, learning views};
+  \node[box,text width=6cm] (state) at (-3.85,-1.65)
+    {React Context + reducer\\UI state, tasks, schedule, preferences};
+  \node[box,text width=6cm] (assets) at (3.85,-1.65)
+    {Browser capabilities\\drag/drop, rendering, supporting workers};
+  \node[darkbox,text width=14cm] (actions) at (0,-3.4)
+    {Next.js server layer: Server Actions, JWT checks, database orchestration};
+  \node[box,text width=4cm] (math) at (-5,-5.2)
+    {Deterministic domain logic\\scoring, budgets, allocation};
+  \node[box,text width=4cm] (gen) at (0,-5.2)
+    {Generation modules\\roadmaps and study content};
+  \node[box,text width=4cm] (trend) at (5,-5.2)
+    {Trend processing\\fetch, map, aggregate, rank};
+  \node[goldbox,text width=4cm] (db) at (-5,-7.15)
+    {PostgreSQL\\users, tasks, JSONB artifacts};
+  \node[goldbox,text width=4cm] (ai) at (0,-7.15)
+    {Google Gen AI API\\optional external RAG service};
+  \node[goldbox,text width=4cm] (feeds) at (5,-7.15)
+    {NewsAPI, Reddit\\Hacker News};
+  \draw[arr] (ui)--(state); \draw[arr] (ui)--(assets);
+  \draw[arr] (state)--(actions); \draw[arr] (assets)--(actions);
+  \draw[arr] (actions)--(math); \draw[arr] (actions)--(gen);
+  \draw[arr] (actions)--(trend);
+  \draw[arr] (math)--node[labeltext,right]{persist through actions}(db);
+  \draw[arr] (gen)--(ai); \draw[arr] (trend)--(feeds);
+\end{tikzpicture}}
+\captionof{figure}{Logical architecture. Pure scheduling functions are also
+reused by the client reducer; database access belongs to server actions.}
+\end{center}
+
+\subsection{Separation of responsibilities}
+\file{src/app} defines routes and action entry points. Components in
+\file{src/components} implement interactive views. The domain modules in
+\file{src/lib} contain task scoring, energy calculations, allocation,
+generation prompts, retrieval adapters, and trend processing. The root layout
+wraps its children in \texttt{AppProvider}; \texttt{useReducer} manages the
+shared in-memory application state.
+
+\subsection{A typical request}
+For a learning goal, a server action requests a roadmap, maps its nodes into
+subtasks, computes their scores, and inserts task rows. The scheduling path
+loads profile constraints and section weights, computes a schedule, and stores
+the resulting JSONB artifact. The UI then loads and renders these records.
+This connects probabilistic content generation with repeatable allocation.
+
+\evidence{\file{src/app/layout.tsx}; \file{src/lib/store.tsx};
+\file{src/app/actions/tasks.ts}; \file{src/app/actions/roadmap.ts}.}
+
+% =========================== PAGE 5 ===========================
+\reportpage{Technology stack and development tools}
+The table records the versions or version ranges declared in
+\file{package.json}. A caret indicates an allowed dependency range, not a
+claim about the exact package installed in every environment.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}p{2.2cm}Y@{}}
+\toprule
+\textbf{Tool / library} & \textbf{Declaration} & \textbf{Role in this project} \\
+\midrule
+Next.js & 16.2.2 & App Router pages, server rendering, Server Actions, and dashboard request interception. \\
+React / React DOM & 19.2.4 & Component rendering, hooks, shared Context, and reducer-driven interaction. \\
+TypeScript & \texttt{\textasciicircum5} & Static interfaces for tasks, schedules, roadmaps, and action payloads; strict mode is enabled. \\
+Tailwind CSS & \texttt{\textasciicircum4} & Styling utilities through the PostCSS integration, alongside custom global CSS. \\
+Biome & 2.2.0 & Repository linting and formatting, with React and Next.js rules configured. \\
+\texttt{@vercel/postgres} & \texttt{\textasciicircum0.10.0} & Tagged SQL queries and persistent relational/JSONB data. \\
+\texttt{bcrypt}; JWT & \texttt{\textasciicircum6.0.0}; \texttt{\textasciicircum9.0.3} & Password hashing and signed cookie-based authentication. \\
+Google Gen AI SDK & \texttt{\textasciicircum1.49.0} & Server-side calls for roadmap, learning-content, trend-insight, and voice-command generation. \\
+Zod & \texttt{\textasciicircum4.3.6} & Slide-schema definitions; schema availability does not imply validation at every generation boundary. \\
+\texttt{@dnd-kit/core} & \texttt{\textasciicircum6.3.1} & Drag-and-drop interactions in task and matrix views. \\
+Markdown / math & Various & \texttt{react-markdown}, GFM and math plugins, and KaTeX render rich learning material. \\
+Mermaid; jsPDF & \texttt{\textasciicircum11.14.0}; \texttt{\textasciicircum4.2.1} & In-app diagrams and PDF export for story/cheat-sheet views. \\
+PDF.js; Tesseract.js & \texttt{\textasciicircum5.6.205}; \texttt{\textasciicircum7.0.0} & Supporting document text extraction and image OCR utilities. \\
+Transformers.js & \texttt{\textasciicircum2.17.2} & Supporting browser embedding worker using MiniLM feature extraction. \\
+ONNX Runtime Web & \texttt{\textasciicircum1.24.3} & Browser inference assets, including support for voice-activity detection. \\
+VAD React / Web & \texttt{\textasciicircum0.0.36} / \texttt{\textasciicircum0.0.30} & Speech activity support in the optional voice component. \\
+Three.js + React Three & Various & 3D tutor component using Three.js, Fiber, and Drei. \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Why this combination fits the implementation}
+The framework keeps UI and action code in one project, while reusable TypeScript
+modules hold scheduling rules. PostgreSQL supports both ownership relations
+and nested schedule/content objects. Specialized rendering and document
+libraries reduce the amount of custom parsing and presentation code required.
+The voice, embedding, and 3D modules are supporting capabilities; their
+integration status is discussed separately.
+
+\evidence{\file{package.json}; \file{tsconfig.json}; \file{biome.json};
+\file{postcss.config.mjs}; \file{src/lib/slide-types/}.}
+
+% =========================== PAGE 6 ===========================
+\reportpage{Data model and authentication}
+\subsection{Persistent entities}
+The user is the ownership anchor for profiles, tasks, schedules, roadmaps,
+and reports. Tasks hold scalar scheduling inputs and optional placement data.
+Schedules store a nested day/section/task structure as JSONB; the user ID is
+the primary key, so this table holds the current saved schedule per user.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[darkbox,text width=3.4cm] (u) at (0,0)
+    {\textbf{users}\\identity + profile windows};
+  \node[box,text width=3.6cm] (t) at (-5,-2)
+    {\textbf{tasks}\\cost, score, state, slot};
+  \node[box,text width=3.6cm] (s) at (0,-2)
+    {\textbf{schedules}\\days + unscheduled JSONB};
+  \node[box,text width=3.6cm] (r) at (5,-2)
+    {\textbf{roadmaps}\\goal + nodes JSONB};
+  \node[goldbox,text width=3.6cm] (c) at (-5,-4.1)
+    {\textbf{courses}\\content by task ID};
+  \node[box,text width=3.6cm] (w) at (0,-4.1)
+    {\textbf{section weights / performance}\\budgets + observations};
+  \node[box,text width=3.6cm] (o) at (5,-4.1)
+    {\textbf{report baselines / daily observations}\\profile snapshots + metrics};
+  \draw[arr] (u)--node[labeltext,above left]{1 : many}(t);
+  \draw[arr] (u)--node[labeltext,right]{1 : 0..1}(s);
+  \draw[arr] (u)--node[labeltext,above right]{1 : many}(r);
+  \draw[arr] (t)--node[labeltext,right]{1 : 0..1}(c);
+  \draw[softarr] (u.east) to[out=0,in=90] (w.north east);
+  \draw[softarr] (u.east) to[out=10,in=30] (o.east);
+\end{tikzpicture}}
+\captionof{figure}{Simplified ownership model. Dashed links group related
+user-owned tables; this is not a complete physical schema.}
+\end{center}
+
+Additional tables include \texttt{sources}, \texttt{user\_interests}, and
+\texttt{trend\_cache}. Courses also carry a user ID. Report baselines are
+versioned per user, and daily observations are unique per user and date.
+The report path reads \texttt{task\_events}; its creation is not defined in
+the inspected action files. A compatibility action also writes
+\texttt{task\_chunks}, although the current scheduler treats tasks atomically.
+
+\subsection{Authentication flow}
+Registration hashes passwords with bcrypt using a cost factor of 10. Login
+compares the submitted password with the stored hash and signs a JWT containing
+the user ID, expiring after one hour. The \texttt{token} cookie is
+\texttt{httpOnly}, uses \texttt{sameSite=lax}, and becomes \texttt{secure}
+in production. \file{src/proxy.ts} verifies it for
+\file{/dashboard/:path*}; database actions commonly verify it again.
+
+\callout{Schema consistency matters}{Two bootstrap paths define
+\texttt{tasks} differently: authentication uses a VARCHAR identifier and a
+required \texttt{cl\_breakdown}, while task actions use a UUID identifier and
+scoring columns. Course foreign keys expect UUID task IDs. A canonical migration
+is needed before relying on clean-database initialization.}
+
+\evidence{\file{src/app/actions/auth.ts}; \file{src/proxy.ts};
+\file{src/app/actions/tasks.ts}; \file{src/app/actions/courses.ts}.}
+
+% =========================== PAGE 7 ===========================
+\reportpage{Mathematical scheduling model}
+\subsection{Daily and sectional budgets}
+The energy model defines a daily budget \(B=50\). Normalized weights divide
+it into morning, afternoon, and evening budgets:
+\begin{equation}
+  B_s=50w_s,\qquad \sum_s w_s=1,\qquad
+  (w_m,w_a,w_e)=(0.40,0.35,0.25).
+\end{equation}
+These defaults yield 20, 17.5, and 12.5 axioms. The nominal section intervals
+are 06:00--12:00, 12:00--18:00, and 18:00--24:00. Profile constraints further
+shape candidate clock-time placement.
+
+\subsection{Cost, urgency, and score}
+Let \(d\) be task difficulty, \(p\) the numeric priority, \(D\) the nonnegative
+number of days remaining, and \(t\) the duration in minutes. Priority maps
+high, normal, and low to 9, 5, and 2, respectively.
+\begin{align}
+  E_{\mathrm{task}} &= 0.6d^2+0.8p, \\
+  U &= \frac{p}{D+1}, \\
+  S &= \frac{2p+d+3U}{E_{\mathrm{task}}}, \\
+  E_{\mathrm{gain}} &= 0.25t \quad\text{for recreational tasks}.
+\end{align}
+The implementation returns a zero score when the cost is nonpositive. Task
+enrichment uses \(D=365\) when there is no deadline, giving low deadline
+pressure. Overdue tasks receive \(D=0\). Cost is independent of duration in
+this model; duration instead controls occupied time slots.
+
+Generated subtasks receive an additional sequence preference:
+\begin{equation}
+ S_{\mathrm{subtask}}=S+\max\!\left(0,\,0.1(11-q)\right),
+\end{equation}
+where \(q\) is the sequence number. This is a ranking bonus, not a proof that
+all prerequisite edges will be respected by the final schedule.
+
+\subsection{Worked example}
+For a normal-priority task with difficulty 4, duration 45 minutes, and a
+deadline two days away, \(p=5\), \(D=2\), and:
+\[
+ E_{\mathrm{task}}=0.6(16)+0.8(5)=13.6,\qquad
+ U=\frac{5}{3},\qquad S=\frac{10+4+5}{13.6}\approx1.397059.
+\]
+If it is generated as sequence 1, its stored subtask score becomes approximately
+2.397059. It needs three 15-minute slots. A 20-minute recreational task has
+a nominal recovery gain of 5 axioms.
+
+\callout{Interpretation}{The score favors a combination of importance,
+urgency, and lower estimated cost. Because difficulty is squared in the
+denominator, a difficult task can rank below an easier task. This behavior
+follows the implemented heuristic; no optimality or cognitive-validity claim
+is implied.}
+
+\evidence{\file{src/lib/energyModel.ts}; \file{src/lib/scoring.ts}.}
+
+% =========================== PAGE 8 ===========================
+\reportpage{Scheduling pipeline and constraints}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=8mm]
+  \node[darkbox,text width=13.3cm] (a) {Pre-scored task rows + profile + weights + start date};
+  \node[box,text width=13.3cm,below=of a] (b) {Separate work/recreation; sort by score, sequence, then ID};
+  \node[box,text width=13.3cm,below=of b] (c) {Interleave priorities; allocate section budgets over up to 30 days};
+  \node[box,text width=13.3cm,below=of c] (d) {Insert recovery; search clock-time slots using profile preferences};
+  \node[goldbox,text width=13.3cm,below=of d] (e) {Re-bucket by start time; output days, metrics, and reasoning log};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}}
+\captionof{figure}{The actual stages of \texttt{runScheduler}.}
+\end{center}
+
+\subsection{Ordering and budget allocation}
+Work tasks are sorted by descending stored score, ascending sequence, then
+ID. The anti-starvation function partitions high and lower priorities and
+interleaves a lower-priority task after three high-priority tasks when available.
+Consequently, the resulting queue is not globally score-sorted.
+
+High priority prefers morning, normal priority afternoon, and low priority
+evening; sequence 1 also prefers morning. Allocation first tries section
+budgets within the task's remaining-day window, capped at 30 days. It then
+searches the full horizon and finally permits forced allocation beyond a
+section budget. Tasks remain atomic; the active scheduler does not split them.
+
+\subsection{Clock-time placement}
+A day is represented by 96 slots of 15 minutes. Required slots are
+\(\max(1,\lceil t/15\rceil)\). Candidate searches consider sleep, recurring
+commitments, hard exclusions, and buffers. Difficult or high-priority work
+prefers peak-focus windows; several lighter task types prefer low-energy
+windows. Urgency and session style also influence slot preference.
+
+\subsection{Metrics and practical boundaries}
+The engine reports diversity \(H=-\sum_i p_i\log_2p_i\), using task-type
+proportions, and a daily load based on \(\sum_j d_jt_j\). In this pipeline,
+entropy is measured rather than enforced; the output load flag uses
+\(L<10{,}000\). Other constraint helpers exist but are not equivalent to
+active enforcement in \texttt{runScheduler}.
+
+If no suitable time block is found, the search returns its original start
+position. Section searches also lack a shared global occupancy check. These
+fallbacks mean that budget feasibility, non-overlap, and deadline compliance
+are not guaranteed. Reasoning logs identify budget fallback decisions and
+help users inspect the generated plan.
+
+\evidence{\file{src/lib/schedule.ts}; \file{src/lib/constraints.ts}.}
+
+% =========================== PAGE 9 ===========================
+\reportpage{Task lifecycle, feedback, and reports}
+\subsection{Task state model}
+The transition helper describes a task's progression from unscheduled to
+scheduled, in progress, and completed. It also provides rescheduling, skipping,
+and reduced-depth completion states. The diagram shows its main transitions;
+it does not claim that every database mutation invokes this helper.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[box,text width=2.6cm] (u) at (0,0) {Unscheduled};
+  \node[darkbox,text width=2.6cm] (s) at (4.1,0) {Scheduled};
+  \node[box,text width=2.6cm] (i) at (8.2,0) {In progress};
+  \node[goldbox,text width=2.6cm] (c) at (12.3,0) {Completed};
+  \node[box,text width=2.6cm] (k) at (2,-2) {Skipped};
+  \node[box,text width=2.6cm] (r) at (6.1,-2) {Rescheduled};
+  \node[goldbox,text width=2.6cm] (x) at (10.2,-2) {Sacrificed};
+  \draw[arr] (u)--(s); \draw[arr] (s)--(i); \draw[arr] (i)--(c);
+  \draw[arr] (s)--(k); \draw[arr] (k) to[bend left=25] (s);
+  \draw[arr] (s)--(r); \draw[arr] (i)--(r);
+  \draw[arr] (r) to[bend right=20] (s); \draw[arr] (i)--(x);
+\end{tikzpicture}}
+\captionof{figure}{Primary transitions defined in the feedback module.}
+\end{center}
+
+\texttt{completed} and \texttt{sacrificed} are terminal in the helper.
+\texttt{deadline\_extended} can return to \texttt{scheduled}. The server's
+scheduling filter excludes completed, sacrificed, and skipped tasks; a skipped
+task can therefore require an explicit state change before re-entering planning.
+
+\subsection{Section-weight adaptation}
+The feedback utilities define an actual-to-scheduled cost ratio and an update:
+\begin{align}
+ R_s &= \frac{A_s^{\mathrm{actual}}}{A_s^{\mathrm{scheduled}}},
+ \qquad R_s=1\ \text{if the denominator is nonpositive},\\
+ \widetilde{w}_s &= w_s\bigl[1+0.2(R_s-1)\bigr].
+\end{align}
+Raw weights are clamped to \([0.05,0.90]\), then normalized. A ratio above
+one increases that section's raw weight; comments suggesting the opposite
+do not change the implemented formula. Ratios from multiple records can
+be averaged by section before applying the update.
+
+\callout{Integration status}{The mathematical update utilities are present.
+However, \texttt{markSectionComplete} records performance and reads the
+existing weights; it does not itself call the weight-update function.
+The report therefore treats automatic weight adaptation as incompletely
+connected, rather than an established end-to-end feedback loop.}
+
+\subsection{Baseline and daily reporting}
+Reports preserve a versioned onboarding baseline and store dated observations.
+When an observation is absent, the action derives defaults from task summaries,
+event timestamps, and baseline settings. Such values are proxies: first/last
+task activity is not a measured wake/sleep time. The automatic summary query
+counts the user's tasks without filtering them to the requested date, while
+the event query is date-filtered. These distinctions matter when interpreting
+the displayed metrics.
+
+\evidence{\file{src/lib/feedback.ts}; \file{src/lib/energyModel.ts};
+\file{src/app/actions/report.ts}; \file{src/app/actions/tasks.ts}.}
+
+% =========================== PAGE 10 ==========================
+\reportpage{AI orchestration and learning roadmaps}
+\subsection{Shared generation service}
+Most generation modules call \texttt{getGeminiResponse} through the
+Google Gen AI SDK. Its configured default model identifier is
+\texttt{gemma-4-31b-it}; this records the code's setting, not a verification
+that the provider currently serves that model. The helper sends a fresh
+generation request, optionally extracts JSON from a fenced response, and
+checks JSON syntax before returning the text.
+
+The in-process limiter spaces calls by approximately two seconds, based on
+30 calls per minute. It is local to one process, not a distributed quota.
+Ordinary failures use a three-attempt loop. Detected rate-limit failures wait
+ten seconds and do not consume that attempt budget, so persistent rate limiting
+can continue without a fixed overall retry limit. Final failures return an
+error-shaped JSON object or a text fallback.
+
+\subsection{Goal-to-roadmap generation}
+A roadmap goal includes a description, deadline, and optional syllabus.
+The generator requests a JSON array of nodes and hydrates defaults for title,
+priority, sequence, difficulty, duration, prerequisites, and mastery.
+Difficulty is bounded to 1--10 and estimated duration to 15--180 minutes.
+References to nonexistent prerequisite IDs are filtered.
+
+\begin{center}
+\begin{tikzpicture}
+  \node[darkbox,text width=3.1cm] (a) at (0,0) {Foundations\\available};
+  \node[box,text width=3.1cm] (b) at (-3,-1.9) {Core concepts\\locked};
+  \node[box,text width=3.1cm] (c) at (3,-1.9) {Guided practice\\locked};
+  \node[goldbox,text width=3.1cm] (d) at (0,-3.8) {Assessment\\locked};
+  \draw[arr] (a)--(b); \draw[arr] (a)--(c);
+  \draw[arr] (b)--(d); \draw[arr] (c)--(d);
+\end{tikzpicture}
+\captionof{figure}{Illustrative roadmap topology, not an actual generated result.}
+\end{center}
+
+\subsection{Mastery and conversion into tasks}
+The state recomputation helper marks mastery scores of at least 0.8 as
+mastered. Otherwise, all prerequisites must meet that threshold before a node
+becomes available or in progress; unmet prerequisites leave it locked.
+Root nodes need no prerequisite completion.
+
+\texttt{generateTasksFromRoadmapGoal} sorts nodes by sequence, maps them to
+subtask inputs, and calls the scoring, insertion, and scheduling pipeline.
+The roadmap represents prerequisite relationships, but schedule ordering uses
+scores and sequence rather than graph traversal. Array validation and reference
+filtering also do not establish that a generated graph is acyclic.
+
+\evidence{\file{src/lib/gemini.ts}; \file{src/lib/roadmap-agent.ts};
+\file{src/app/actions/roadmap.ts}; \file{src/app/actions/tasks.ts}.}
+
+% =========================== PAGE 11 ==========================
+\reportpage{Learning-content generation and presentation}
+The project offers several ways to consume a topic. Dedicated generator
+modules build the prompts and normalize outputs, while task-specific pages
+connect the results to the learner's workflow. Here, ``agent'' refers to a
+specialized generation module; it does not imply an autonomous multi-agent
+runtime.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{2.5cm}Y Y@{}}
+\toprule
+\textbf{Format} & \textbf{Generation behavior} & \textbf{Presentation / purpose} \\
+\midrule
+Course & Generate a topic skeleton, then expand known slide types; optionally retrieve supporting context. & Structured study with content, code, tables, images, mathematics, and diagrams. \\
+Story & Generate a chapter in Markdown using the supplied learning context. & Narrative explanation; story pages include PDF export support. \\
+Cheat sheet & Produce structured sections and convert them into compact Markdown. & Quick reference and revision, with PDF export in the relevant views. \\
+Short bits & Produce compact learning units with image-related metadata and short explanatory text. & Bite-sized browsing through a card-stack interface. \\
+Flashcards & Generate and normalize question/answer cards, with fallbacks for unsuitable output. & Active recall through an interactive deck. \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Course-generation sequence}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[darkbox,text width=3cm] (a) at (0,0) {Topic + user prompt\\optional cluster IDs};
+  \node[box,text width=3cm] (b) at (4.2,0) {Course skeleton\\topic + slide types};
+  \node[box,text width=3cm] (c) at (8.4,0) {Slide expansion\\parallel promises};
+  \node[goldbox,text width=3cm] (d) at (12.6,0) {Flatten + render\\persist course JSON};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}}
+\captionof{figure}{Course assembly separates the learning outline from slide content.}
+\end{center}
+
+The skeleton prompt asks for at most three slide types per topic entry;
+larger topics are meant to be split. The implementation filters unknown types,
+generates slide groups with \texttt{Promise.all}, assigns known types and
+titles to returned objects, and flattens the groups. A course contains the
+skeleton, slides, and metadata. Server actions store course JSON by task ID
+and retrieve it with a user filter.
+
+\subsection{Rendering and output quality}
+\texttt{SlideViewer} uses React Markdown with GFM support, math parsing,
+KaTeX rendering, and Mermaid diagrams. This lets one learning view display
+prose, formulas, and technical illustrations. Zod schemas describe slide
+shapes, but not every generation path applies a strict runtime schema.
+
+JSON syntax checks are useful for transport and rendering but do not establish
+factual correctness. Generated study material should be reviewed, and retrieval
+context should be treated as supporting evidence rather than a guarantee of
+grounded answers. Error-shaped fallbacks also need to be distinguished from
+successful content in each consuming module.
+
+\evidence{\file{src/lib/course-agent.ts}; \file{src/lib/*-agent.ts};
+\file{src/components/SlideViewer.tsx}; \file{src/app/actions/courses.ts}.}
+
+% =========================== PAGE 12 ==========================
+\reportpage{Document processing and retrieval}
+The source contains two distinct document-related paths: local extraction
+utilities and a server-side adapter to an external retrieval service. They
+should not be described as one fully integrated vector-database architecture.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[darkbox,text width=6cm] (l1) at (-3.8,0) {Supporting local path\\PDF / image / plain text};
+  \node[darkbox,text width=6cm] (r1) at (3.8,0) {External retrieval path\\textbook upload / cluster selection};
+  \node[box,text width=6cm] (l2) at (-3.8,-1.7) {PDF.js / Tesseract / text reader\\topic and chunk helpers};
+  \node[box,text width=6cm] (r2) at (3.8,-1.7) {RAG backend HTTP endpoints\\cluster ID + search prompt};
+  \node[box,text width=6cm] (l3) at (-3.8,-3.4) {Optional embedding worker\\MiniLM + cosine-similarity helpers};
+  \node[box,text width=6cm] (r3) at (3.8,-3.4) {Relevant text chunks\\formatted prompt context};
+  \node[goldbox,text width=6cm] (l4) at (-3.8,-5.1) {Task-construction utilities\\legacy/supporting infrastructure};
+  \node[goldbox,text width=6cm] (r4) at (3.8,-5.1) {Course skeleton / slide generation\\context-enriched model request};
+  \draw[arr] (l1)--(l2); \draw[softarr] (l2)--(l3); \draw[softarr] (l3)--(l4);
+  \draw[arr] (r1)--(r2); \draw[arr] (r2)--(r3); \draw[arr] (r3)--(r4);
+\end{tikzpicture}}
+\captionof{figure}{Document capabilities, with dashed links indicating supporting
+utilities rather than a verified active ingestion sequence.}
+\end{center}
+
+\subsection{Local parsing and embeddings}
+\file{rag-engine.ts} extracts text from PDFs using PDF.js, recognizes English
+text in images through Tesseract, and reads other files as text. The local PDF
+path rejects documents longer than five pages; the text path rejects more than
+50,000 characters. Topic extraction, chunking, cosine similarity, and top-$k$
+helpers are also defined.
+
+The worker at \file{public/embedding-worker.js} loads
+\texttt{Xenova/all-MiniLM-L6-v2} through Transformers.js and computes
+mean-pooled, normalized embeddings away from the main UI thread. Its wrapper
+uses a single pending-result callback, so concurrent requests would need
+correlation IDs or a queue. These utilities exist in the repository, but the
+current task-generation handler uses the roadmap-based flow.
+
+\subsection{External retrieval contract}
+\texttt{RAG\_BACKEND\_URL} defaults to \texttt{http://localhost:8000}.
+The adapter can upload a textbook, list clusters, and request chunks using
+\file{/admin/upload_and_cluster}, \file{/rag/list_clusters}, and
+\file{/rag/chunks}. Chunk requests send a cluster ID and prompt, then slice
+returned chunks locally to the requested count; the default is five.
+
+Cluster requests run in parallel with a ten-second timeout, while uploads use
+thirty seconds. Failures return empty collections or null. The course generator
+can continue without retrieved context. The backend's storage engine,
+embedding index, and clustering algorithm cannot be inferred from this adapter.
+
+\evidence{\file{src/lib/rag-engine.ts}; \file{src/lib/rag-utils.ts};
+\file{src/lib/rag-config.ts}; \file{public/embedding-worker.js}.}
+
+% =========================== PAGE 13 ==========================
+\reportpage{Trend intelligence and interaction modules}
+\subsection{Signal collection and deterministic ranking}
+The trend engine fetches NewsAPI, Reddit, and Hacker News signals in parallel.
+Titles are mapped to topics before aggregation. News contributes mentions
+with zero engagement in this implementation; Reddit uses score plus twice
+the comment count; Hacker News uses score plus comment count. These are
+source-specific indicators, not directly equivalent measures of influence.
+
+Normalized frequency \(f\), average engagement \(e\), and recency \(r\)
+produce the trend score:
+\begin{equation}
+ T=\operatorname{round}\!\left(100(0.4f+0.4e+0.2r)\right).
+\end{equation}
+For a signal of age \(a\), recency is \(\exp[-a/(24\,\mathrm{hours})]\).
+Thus, 24 hours is an exponential time constant in the actual formula. A topic
+uses its most recent signal's recency before normalization. Direction compares
+older and newer engagement averages; momentum compares changes across three
+chronological groups. Seven bins summarize the latest 48 hours.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[darkbox,text width=2.8cm] (a) at (0,0) {News + Reddit\\+ Hacker News};
+  \node[box,text width=2.8cm] (b) at (4,0) {Topic mapping\\and numeric scores};
+  \node[box,text width=2.8cm] (c) at (8,0) {AI insight\\and future outlook};
+  \node[goldbox,text width=2.8cm] (d) at (12,0) {Two-hour cache\\and trend views};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}}
+\captionof{figure}{Numeric trend ranking precedes the model-generated commentary.}
+\end{center}
+
+\texttt{fetchTopTrends} retrieves the top ten topics and requests a batch of
+model-written insights and outlooks. A PostgreSQL cache uses a two-hour TTL;
+the top-trends cache key is shared. Additional actions handle topic search,
+subtopics, user interests, and topic-to-roadmap workflows. Model-written
+outlooks are interpretations, not measured forecasts.
+
+\subsection{Voice-command component}
+\texttt{VoiceLayer} combines voice-activity detection with the browser's
+Speech Recognition API and speech synthesis. VAD detects speech activity;
+the browser recognition interface supplies the transcript. A command must
+include the wake word ``axiom'' before being passed to the model parser.
+Recognized actions set energy, update task state, request replanning, or ask
+what to focus on. Energy values are clamped to the supported range $[-2,2]$.
+
+\subsection{3D tutor and integration boundary}
+\texttt{Bot.tsx} and \texttt{model.tsx} implement a 3D tutor capability using
+React Three Fiber, Drei, Three.js, and speech synthesis. The bot uses a separate
+generation path with a different model identifier. Neither the voice layer
+nor the bot has an identified mount in the inspected route/component imports;
+they are therefore reported as implemented components, not confirmed active
+dashboard features.
+
+\evidence{\file{src/lib/trend-engine/}; \file{src/app/actions/trends.ts};
+\file{src/components/VoiceLayer.tsx}; \file{src/components/Bot.tsx}.}
+
+% =========================== PAGE 14 ==========================
+\reportpage{Operation, verification, and limitations}
+\subsection{Configuration and runtime}
+The server requires PostgreSQL connectivity and a signing secret
+(\texttt{JWT\_SECRET}). The generation helper reads \texttt{GEMINI\_API\_KEY}
+and also accepts a \texttt{NEXT\_PUBLIC\_GEMINI\_API\_KEY} fallback; private
+server configuration is the appropriate choice for a secret. Trend ingestion
+uses \texttt{NEWS\_API\_KEY} and optional Reddit OAuth credentials
+(\texttt{REDDIT\_CLIENT\_ID}, \texttt{REDDIT\_SECRET}). Retrieval uses
+\texttt{RAG\_BACKEND\_URL}. Actual credential values are not included here.
+
+The repository declares the following development commands:
+\begin{lstlisting}
+npm ci
+npm run dev       # webpack development server, port 3000
+npm run build     # production build
+npm run start     # production server after building
+npm run lint      # Biome checks
+npm run format    # applies Biome formatting
+\end{lstlisting}
+These commands describe the configured workflow, not successful executions
+performed for this report. Before deployment, the conflicting bootstrap
+schemas need a migration, and externally referenced services must be configured.
+
+\subsection{Verification approach}
+This report was prepared through source inspection and cross-checking of
+equations, dependency declarations, route files, and action implementations.
+No live database, model-provider, or end-to-end application tests were executed
+as part of preparing it. The following cases form a proposed validation plan:
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}Y@{}}
+\toprule
+\textbf{Area} & \textbf{Meaningful verification case} \\
+\midrule
+Scheduler & Fixed inputs and start date give repeatable output; detect overlapping slots, impossible windows, and budget overflow. \\
+Scoring & Check no-deadline, overdue, sequence-bonus, and nonpositive-cost cases against the equations. \\
+Authentication & Reject missing/expired tokens; verify user ownership on reads, updates, and conflict-upsert paths. \\
+Database & Initialize a clean database through a single migration and verify all foreign-key types and required tables. \\
+AI / retrieval & Exercise malformed JSON, error-shaped fallbacks, cyclic roadmaps, unavailable services, and empty retrieval context. \\
+Reports & Distinguish measured/user-entered observations from inferred values; check date and timezone boundaries. \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Engineering priorities}
+The most useful next steps are canonical database migrations, a strict schedule
+feasibility pass, ownership checks on every task-linked write, bounded AI retry
+deadlines, and runtime output validation. Feedback utilities should be wired
+explicitly to persistent weight updates. Voice and embedding components need
+integration checks before being presented as fully available product features.
+These are implementation improvements, not claims that they have already been made.
+
+\evidence{\file{package.json}; \file{src/proxy.ts};
+\file{src/app/actions/}; \file{src/lib/gemini.ts}; \file{src/lib/schedule.ts}.}
+
+% =========================== PAGE 15 ==========================
+\reportpage{Conclusion, group work, and source index}
+\subsection{Project outcome}
+Our project brings a substantial set of learning and planning capabilities
+into one application: onboarding, task management, mathematical scheduling,
+roadmap generation, multiple learning formats, trend discovery, and reporting.
+Its central architectural decision is to keep allocation rules inspectable
+while using generative AI to produce learning structure and explanations.
+
+The implementation also demonstrates the difference between a useful prototype
+and a fully validated scheduling system. Budget and slot fallbacks make tasks
+visible, but they can violate planning constraints. Supporting feedback,
+retrieval, and interaction modules have different levels of integration.
+Recognizing these boundaries gives the group a concrete direction for improving
+correctness, reliability, and the clarity of user-facing results.
+
+\subsection{Group contribution record}
+The work can be documented under the following responsibility areas. Actual
+names and contributions should be entered by the group; the repository alone
+does not establish individual authorship.
+{\small
+\begin{tabularx}{\linewidth}{@{}p{4.1cm}Y@{}}
+\toprule
+\textbf{Responsibility area} & \textbf{Member(s) and actual contribution} \\
+\midrule
+Frontend and user experience & \textit{Enter member(s), components, and completed work.} \\
+Scheduling and domain logic & \textit{Enter member(s), algorithms, and completed work.} \\
+AI, retrieval, and trend modules & \textit{Enter member(s), integrations, and completed work.} \\
+Database, verification, documentation & \textit{Enter member(s), checks, and completed work.} \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Primary source index}
+All technical claims refer to the inspected repository snapshot. Paths below
+are relative to \file{client/}; the index is intended to make the report
+auditable without relying on generic descriptions of the frameworks.
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}Y@{}}
+\toprule
+\textbf{Topic} & \textbf{Repository sources} \\
+\midrule
+Stack and setup & \file{package.json}, \file{tsconfig.json}, \file{biome.json}, \file{next.config.ts}. \\
+Routes and state & \file{src/app/layout.tsx}, \file{src/app/dashboard/}, \file{src/lib/store.tsx}, \file{src/lib/types.ts}. \\
+Identity and storage & \file{src/proxy.ts}, \file{src/app/actions/auth.ts}, \file{src/app/actions/tasks.ts}, \file{src/app/actions/courses.ts}. \\
+Scheduling math & \file{src/lib/energyModel.ts}, \file{src/lib/scoring.ts}, \file{src/lib/constraints.ts}, \file{src/lib/schedule.ts}. \\
+Feedback and reports & \file{src/lib/feedback.ts}, \file{src/app/actions/report.ts}, \file{src/components/FeedbackUpdatesView.tsx}. \\
+AI and learning & \file{src/lib/gemini.ts}, \file{src/lib/roadmap-agent.ts}, \file{src/lib/course-agent.ts}, other \file{src/lib/*-agent.ts} modules. \\
+Retrieval and parsing & \file{src/lib/rag-engine.ts}, \file{src/lib/rag-utils.ts}, \file{src/lib/rag-config.ts}, \file{public/embedding-worker.js}. \\
+Trends and interaction & \file{src/lib/trend-engine/}, \file{src/app/actions/trends.ts}, \file{src/components/VoiceLayer.tsx}, \file{src/components/Bot.tsx}. \\
+\bottomrule
+\end{tabularx}}
+
+\vfill
+{\sffamily\small\color{Teal}\textbf{AXIOM}\quad
+Transparent planning rules. Connected learning workflows.}
+
+\end{document}
